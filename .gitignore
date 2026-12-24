@@ -1,0 +1,73 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Environment variables & secrets (NEVER commit real keys)
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+*.env
+!*.env.example
+
+# Firebase Admin / cloud credentials
+serviceAccountKey.json
+**/serviceAccountKey.json
+*serviceAccount*.json
+*firebase-adminsdk*.json
+*.pem
+*.key
+*.crt
+
+# Build outputs
+dist/
+dist-ssr/
+build/
+**/dist/
+**/dist-ssr/
+**/build/
+.vite/
+**/coverage/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+Desktop.ini
+
+# IDE & editor folders
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+*.swo
+
+# Runtime / temp files
+*.pid
+*.seed
+*.pid.lock
+tmp/
+temp/
+.cache/
+
+# Local build guide (not pushed to GitHub)
+guide.md
