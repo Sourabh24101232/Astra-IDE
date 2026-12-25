@@ -2,9 +2,15 @@ import crypto from "crypto"
 import bcrypt from "bcryptjs"
 import { getAuth } from "firebase-admin/auth"
 import { app } from "../config/firebase.js"
+import { sendOtpEmail } from "../config/mailer.js"
 import User from "../models/user.model.js"
 import redis from "../../../shared/redis/redis.js"
-import { clearSessionCookie, createSessionAndCookie } from "../utils/session.js"
+import { generateOtp, hashOtp } from "../utils/otp.js"
+import {
+  clearSessionCookie,
+  createSessionAndCookie,
+  invalidateUserSession,
+} from "../utils/session.js"
 
 const FIREBASE_PROVIDER_MAP = {
   "google.com": "google",
@@ -295,5 +301,142 @@ export const linkedinCallback = async (req, res) => {
   } catch (error) {
     console.error("linkedinCallback error:", error)
     return res.redirect(`${frontendUrl}?auth_error=linkedin_failed`)
+  }
+}
+
+const OTP_TTL_SECONDS = 10 * 60
+const OTP_COOLDOWN_SECONDS = 60
+const OTP_MAX_ATTEMPTS = 5
+const RESET_TOKEN_TTL_SECONDS = 10 * 60
+
+export const forgotPassword = async (req, res) => {
+  const email = req.body?.email?.trim().toLowerCase()
+  const otpKey = `otp:reset:${email}`
+  const cooldownKey = `otp:cooldown:${email}`
+  let keysSet = false
+
+  try {
+    if (!email || !EMAIL_REGEX.test(email)) {
+      return res.status(400).json({ message: "Please provide a valid email address" })
+    }
+
+    const user = await User.findOne({ email })
+    if (!user) {
+      return res.status(404).json({ message: "Email not registered" })
+    }
+
+    const onCooldown = await redis.get(cooldownKey)
+    if (onCooldown) {
+      const ttl = await redis.ttl(cooldownKey)
+      return res.status(429).json({
+        message: `Please wait ${Math.max(ttl, 1)}s before requesting another OTP`,
+      })
+    }
+
+    const otp = generateOtp()
+    const otpHash = hashOtp(otp)
+
+    await redis.set(otpKey, JSON.stringify({ otpHash, attempts: 0 }), "EX", OTP_TTL_SECONDS)
+    await redis.set(cooldownKey, "1", "EX", OTP_COOLDOWN_SECONDS)
+    keysSet = true
+
+    await sendOtpEmail({ to: user.email, name: user.name, otp })
+
+    return res.status(200).json({ message: "OTP sent to your email" })
+  } catch (error) {
+    if (keysSet) {
+      await redis.del(otpKey, cooldownKey).catch(() => {})
+    }
+    return res.status(500).json({ message: `forgotPassword error ${error}` })
+  }
+}
+
+export const verifyOtp = async (req, res) => {
+  try {
+    const email = req.body?.email?.trim().toLowerCase()
+    const otp = String(req.body?.otp || "").trim()
+
+    if (!email || !otp) {
+      return res.status(400).json({ message: "Email and OTP are required" })
+    }
+
+    const otpKey = `otp:reset:${email}`
+    const raw = await redis.get(otpKey)
+    if (!raw) {
+      return res.status(400).json({ message: "OTP expired or not requested" })
+    }
+
+    const { otpHash, attempts = 0 } = JSON.parse(raw)
+    if (attempts >= OTP_MAX_ATTEMPTS) {
+      await redis.del(otpKey)
+      return res.status(429).json({
+        message: "Too many invalid attempts. Please request a new OTP.",
+      })
+    }
+
+    const submittedBuf = Buffer.from(hashOtp(otp), "hex")
+    const storedBuf = Buffer.from(otpHash, "hex")
+    const isMatch =
+      submittedBuf.length === storedBuf.length &&
+      crypto.timingSafeEqual(submittedBuf, storedBuf)
+
+    if (!isMatch) {
+      const remainingTtl = Math.max(await redis.ttl(otpKey), 1)
+      await redis.set(
+        otpKey,
+        JSON.stringify({ otpHash, attempts: attempts + 1 }),
+        "EX",
+        remainingTtl
+      )
+      return res.status(400).json({ message: "Invalid OTP" })
+    }
+
+    await redis.del(otpKey)
+    const resetToken = crypto.randomBytes(32).toString("hex")
+    await redis.set(`reset-token:${resetToken}`, email, "EX", RESET_TOKEN_TTL_SECONDS)
+
+    return res.status(200).json({ message: "OTP verified", resetToken })
+  } catch (error) {
+    return res.status(500).json({ message: `verifyOtp error ${error}` })
+  }
+}
+
+export const resetPassword = async (req, res) => {
+  try {
+    const resetToken = req.body?.resetToken
+    const newPassword = req.body?.newPassword
+
+    if (!resetToken || !newPassword) {
+      return res.status(400).json({ message: "Reset token and new password are required" })
+    }
+
+    if (String(newPassword).length < 6) {
+      return res.status(400).json({ message: "Password must be at least 6 characters" })
+    }
+
+    const tokenKey = `reset-token:${resetToken}`
+    const email = await redis.get(tokenKey)
+    if (!email) {
+      return res.status(400).json({ message: "Invalid or expired reset token" })
+    }
+
+    const user = await User.findOne({ email })
+    if (!user) {
+      await redis.del(tokenKey)
+      return res.status(404).json({ message: "Email not registered" })
+    }
+
+    user.password = await bcrypt.hash(String(newPassword), 10)
+    if (!user.authProviders.includes("local")) {
+      user.authProviders.push("local")
+    }
+    await user.save()
+
+    await redis.del(tokenKey)
+    await invalidateUserSession(user._id)
+
+    return res.status(200).json({ message: "Password reset successfully" })
+  } catch (error) {
+    return res.status(500).json({ message: `resetPassword error ${error}` })
   }
 }
