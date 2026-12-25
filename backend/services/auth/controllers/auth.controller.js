@@ -1,7 +1,9 @@
+import crypto from "crypto"
 import bcrypt from "bcryptjs"
 import { getAuth } from "firebase-admin/auth"
 import { app } from "../config/firebase.js"
 import User from "../models/user.model.js"
+import redis from "../../../shared/redis/redis.js"
 import { clearSessionCookie, createSessionAndCookie } from "../utils/session.js"
 
 const FIREBASE_PROVIDER_MAP = {
@@ -167,5 +169,131 @@ export const logout = async (req, res) => {
     return res.status(200).json({ message: "Logout successfully" })
   } catch (error) {
     return res.status(500).json({ message: `logout error ${error}` })
+  }
+}
+
+export const linkedinAuth = async (req, res) => {
+  const frontendUrl = process.env.FRONTEND_URL || "http://localhost:5173"
+  try {
+    const clientId = process.env.LINKEDIN_CLIENT_ID
+    const clientSecret = process.env.LINKEDIN_CLIENT_SECRET
+    const redirectUri = process.env.LINKEDIN_REDIRECT_URI
+
+    if (!clientId || !clientSecret || !redirectUri) {
+      return res.redirect(`${frontendUrl}?auth_error=linkedin_not_configured`)
+    }
+
+    const state = crypto.randomBytes(24).toString("hex")
+    await redis.set(`oauth:linkedin:${state}`, "1", "EX", 300)
+
+    const params = new URLSearchParams({
+      response_type: "code",
+      client_id: clientId,
+      redirect_uri: redirectUri,
+      state,
+      scope: "openid profile email",
+    })
+
+    return res.redirect(`https://www.linkedin.com/oauth/v2/authorization?${params.toString()}`)
+  } catch (error) {
+    console.error("linkedinAuth error:", error)
+    return res.redirect(`${frontendUrl}?auth_error=linkedin_failed`)
+  }
+}
+
+export const linkedinCallback = async (req, res) => {
+  const frontendUrl = process.env.FRONTEND_URL || "http://localhost:5173"
+  try {
+    const { code, state, error: oauthError } = req.query
+
+    if (oauthError) {
+      return res.redirect(`${frontendUrl}?auth_error=linkedin_cancelled`)
+    }
+
+    if (!code || !state) {
+      return res.redirect(`${frontendUrl}?auth_error=invalid_state`)
+    }
+
+    const stateKey = `oauth:linkedin:${state}`
+    const storedState = await redis.get(stateKey)
+    if (!storedState) {
+      return res.redirect(`${frontendUrl}?auth_error=invalid_state`)
+    }
+    await redis.del(stateKey)
+
+    const tokenResponse = await fetch("https://www.linkedin.com/oauth/v2/accessToken", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/x-www-form-urlencoded",
+      },
+      body: new URLSearchParams({
+        grant_type: "authorization_code",
+        code: String(code),
+        redirect_uri: process.env.LINKEDIN_REDIRECT_URI,
+        client_id: process.env.LINKEDIN_CLIENT_ID,
+        client_secret: process.env.LINKEDIN_CLIENT_SECRET,
+      }),
+    })
+
+    const tokenData = await tokenResponse.json()
+    if (!tokenResponse.ok || !tokenData?.access_token) {
+      return res.redirect(`${frontendUrl}?auth_error=linkedin_failed`)
+    }
+
+    const profileResponse = await fetch("https://api.linkedin.com/v2/userinfo", {
+      headers: {
+        Authorization: `Bearer ${tokenData.access_token}`,
+      },
+    })
+
+    const profile = await profileResponse.json()
+    const email = profile?.email?.trim().toLowerCase()
+
+    if (!profileResponse.ok || !profile?.sub || !email) {
+      return res.redirect(`${frontendUrl}?auth_error=linkedin_failed`)
+    }
+
+    const name = profile.name?.trim() || email.split("@")[0]
+
+    let user = await User.findOne({
+      $or: [{ linkedinId: profile.sub }, { email }],
+    })
+
+    if (!user) {
+      user = await User.create({
+        linkedinId: profile.sub,
+        name,
+        email,
+        avatar: profile.picture || "",
+        authProviders: ["linkedin"],
+      })
+    } else {
+      let modified = false
+
+      if (!user.linkedinId) {
+        user.linkedinId = profile.sub
+        modified = true
+      }
+
+      if (!user.authProviders.includes("linkedin")) {
+        user.authProviders.push("linkedin")
+        modified = true
+      }
+
+      if (!user.avatar && profile.picture) {
+        user.avatar = profile.picture
+        modified = true
+      }
+
+      if (modified) {
+        await user.save()
+      }
+    }
+
+    await createSessionAndCookie(res, user)
+    return res.redirect(frontendUrl)
+  } catch (error) {
+    console.error("linkedinCallback error:", error)
+    return res.redirect(`${frontendUrl}?auth_error=linkedin_failed`)
   }
 }
