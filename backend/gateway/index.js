@@ -7,6 +7,7 @@ import http from "http"
 import { createProxy, proxyWithHeader } from "./utils/proxyWithHeader.js"
 import { createRateLimiter } from "./middleware/rateLimit.js"
 import { protect } from "./middleware/protect.js"
+import { getCurrentUser } from "./controllers/user.controller.js"
 
 const port = process.env.PORT || 8000
 
@@ -30,6 +31,7 @@ app.use("/api/file", protect, proxyWithHeader(process.env.FILE_SERVICE || "http:
 app.use("/api/ai", protect, aiLimiter, proxyWithHeader(process.env.AI_SERVICE || "http://localhost:8004", "ai"))
 app.use("/api/terminal", protect, createProxy(process.env.TERMINAL_SERVICE || "http://localhost:8005", "terminal"))
 app.use("/api/payment", protect, proxyWithHeader(process.env.PAYMENT_SERVICE || "http://localhost:8006", "payment"))
+app.get("/api/me", protect, getCurrentUser)
 
 app.get("/", (req, res) => {
   res.json({ message: "hello from gateway" })
