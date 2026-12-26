@@ -1,10 +1,13 @@
-import React from 'react'
+import { BrowserRouter, Route, Routes } from "react-router-dom"
+import Dashboard from "./pages/Dashboard"
 
 function App() {
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[#0a0a0c] text-white">
-      <h1 className="text-2xl font-bold">Astra IDE</h1>
-    </div>
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Dashboard />} />
+      </Routes>
+    </BrowserRouter>
   )
 }
 
