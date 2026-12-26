@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react"
+import { useDispatch, useSelector } from "react-redux"
 import { Bot, Code2, Eye, Sparkles, TerminalSquare } from "lucide-react"
 import NavBar from "../components/NavBar"
 import AuthCard from "../components/auth/AuthCard"
+import { setUserData } from "../redux/userSlice"
 
 const AUTH_ERROR_MESSAGES = {
   linkedin_cancelled: "LinkedIn sign-in was cancelled.",
@@ -29,7 +31,8 @@ const FEATURES = [
 ]
 
 function Dashboard() {
-  const [userData, setUserData] = useState(null)
+  const dispatch = useDispatch()
+  const { userData } = useSelector((state) => state.user)
   const [initialAuthError] = useState(() => {
     if (typeof window === "undefined") return ""
     const params = new URLSearchParams(window.location.search)
@@ -147,7 +150,7 @@ function Dashboard() {
 
             <AuthCard
               initialError={initialAuthError}
-              onAuthSuccess={(user) => setUserData(user)}
+              onAuthSuccess={(user) => dispatch(setUserData(user))}
             />
           </div>
         </div>
@@ -157,7 +160,7 @@ function Dashboard() {
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 dark:bg-[#09090b] dark:text-white">
-      <NavBar userData={userData} onLogout={() => setUserData(null)} />
+      <NavBar userData={userData} onLogout={() => dispatch(setUserData(null))} />
       <main className="mx-auto max-w-4xl px-6 py-16">
         <div className="rounded-2xl border border-slate-200 bg-white p-8 dark:border-white/[0.07] dark:bg-white/[0.03]">
           <h1 className="text-2xl font-bold tracking-tight">
