@@ -2,6 +2,7 @@ import { useState } from "react"
 import { motion } from "motion/react"
 import { X } from "lucide-react"
 import { createProject } from "../features/project"
+import { createRootFolder } from "../features/file"
 import { useDispatch } from "react-redux"
 import { addNewProject } from "../redux/projectSlice"
 
@@ -16,6 +17,7 @@ function CreateProjectModal({ onClose }) {
     setLoading(true)
     const data = await createProject({ name: name.trim(), description })
     if (data) {
+      await createRootFolder({ projectId: data._id, projectName: data.name })
       dispatch(addNewProject(data))
       onClose?.()
     }
