@@ -2,6 +2,7 @@ import { useEffect } from "react"
 import { BrowserRouter, Route, Routes } from "react-router-dom"
 import { useDispatch } from "react-redux"
 import Dashboard from "./pages/Dashboard"
+import ProjectPage from "./pages/ProjectPage"
 import { me } from "./features/me"
 import { setUserData } from "./redux/userSlice"
 
@@ -26,6 +27,7 @@ function App() {
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<Dashboard />} />
+        <Route path="/project/:id" element={<ProjectPage />} />
       </Routes>
     </BrowserRouter>
   )
