@@ -17,6 +17,7 @@ import ActivityBar from "../components/ActivityBar"
 import Explorer from "../components/Explorer"
 import Preview from "../components/Preview"
 import Editor from "../components/Editor"
+import AiChat from "../components/AiChat"
 import { getProjectById } from "../features/project"
 import { getTree } from "../features/file"
 import { setCurrentProject } from "../redux/projectSlice"
@@ -250,29 +251,17 @@ function ProjectPage() {
           <AnimatePresence initial={false}>
             {showAiChat && (
               <motion.div
-                initial={{ opacity: 0, x: 16, width: 0 }}
-                animate={{ opacity: 1, x: 0, width: 340 }}
-                exit={{ opacity: 0, x: 16, width: 0 }}
+                initial={{ opacity: 0, x: 16 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: 16 }}
                 transition={{ duration: 0.2, ease: "easeOut" }}
-                className="flex flex-col overflow-hidden border-l border-white/[0.06] bg-[#111113]/90 backdrop-blur-xl"
+                className="flex h-full w-full overflow-hidden md:w-auto"
               >
-                <div className="flex h-10 w-[340px] shrink-0 items-center justify-between border-b border-white/[0.06] px-3">
-                  <span className="flex items-center gap-1.5 text-[11px] font-semibold tracking-wider text-zinc-400">
-                    <Bot size={14} className="text-sky-400" />
-                    ASTRA IDE CHAT
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => setShowAiChat(false)}
-                    aria-label="Close AI chat"
-                    className="rounded p-1 text-zinc-500 hover:bg-white/[0.06] hover:text-zinc-200"
-                  >
-                    <X size={13} />
-                  </button>
-                </div>
-                <div className="flex w-[340px] flex-1 items-center justify-center px-6 text-center text-xs text-zinc-500">
-                  Multi-agent AI chat will be connected in Part 2 (Step 66).
-                </div>
+                <AiChat
+                  projectId={id}
+                  reloadTree={loadTree}
+                  onClose={() => setShowAiChat(false)}
+                />
               </motion.div>
             )}
           </AnimatePresence>
