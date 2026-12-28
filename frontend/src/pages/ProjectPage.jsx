@@ -10,7 +10,6 @@ import {
   Maximize2,
   Minimize2,
   TerminalSquare,
-  X,
 } from "lucide-react"
 import TopBar from "../components/TopBar"
 import ActivityBar from "../components/ActivityBar"
@@ -18,6 +17,7 @@ import Explorer from "../components/Explorer"
 import Preview from "../components/Preview"
 import Editor from "../components/Editor"
 import AiChat from "../components/AiChat"
+import BottomPanel from "../components/BottomPanel"
 import { getProjectById } from "../features/project"
 import { getTree } from "../features/file"
 import { setCurrentProject } from "../redux/projectSlice"
@@ -214,31 +214,10 @@ function ProjectPage() {
 
           <AnimatePresence>
             {showBottomPanel && (
-              <motion.div
-                initial={{ height: 0, opacity: 0 }}
-                animate={{ height: 180, opacity: 1 }}
-                exit={{ height: 0, opacity: 0 }}
-                transition={{ duration: 0.2, ease: "easeOut" }}
-                className="flex shrink-0 flex-col overflow-hidden border-t border-white/[0.06] bg-[#111113]"
-              >
-                <div className="flex h-9 shrink-0 items-center justify-between border-b border-white/[0.06] px-3">
-                  <span className="flex items-center gap-1.5 text-[11px] font-semibold tracking-wide text-zinc-400 uppercase">
-                    <TerminalSquare size={13} />
-                    Terminal
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => setShowBottomPanel(false)}
-                    aria-label="Close terminal panel"
-                    className="rounded p-1 text-zinc-500 hover:bg-white/[0.06] hover:text-zinc-200"
-                  >
-                    <X size={13} />
-                  </button>
-                </div>
-                <div className="flex flex-1 items-center justify-center text-xs text-zinc-500">
-                  Integrated terminal will be connected in Part 2 (Step 70).
-                </div>
-              </motion.div>
+              <BottomPanel
+                projectId={id}
+                onClose={() => setShowBottomPanel(false)}
+              />
             )}
           </AnimatePresence>
         </div>
