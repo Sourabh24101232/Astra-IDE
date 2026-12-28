@@ -71,3 +71,12 @@ temp/
 
 # Local build guide (not pushed to GitHub)
 guide.md
+
+# Python virtual environments & bytecode
+__pycache__/
+**/__pycache__/
+*.py[cod]
+.venv/
+**/.venv/
+venv/
+**/venv/
