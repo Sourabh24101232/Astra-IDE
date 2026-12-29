@@ -12,7 +12,46 @@ import { protect } from "./middleware/protect.js"
 import { getCurrentUser } from "./controllers/user.controller.js"
 
 const port = process.env.PORT || 8000
-const terminalServiceUrl = process.env.TERMINAL_SERVICE || "http://localhost:8005"
+const authServiceUrl = (process.env.AUTH_SERVICE || "http://localhost:8001").replace(/\/+$/, "")
+const projectServiceUrl = (process.env.PROJECT_SERVICE || "http://localhost:8002").replace(/\/+$/, "")
+const fileServiceUrl = (process.env.FILE_SERVICE || "http://localhost:8003").replace(/\/+$/, "")
+const aiServiceUrl = (process.env.AI_SERVICE || "http://localhost:8004").replace(/\/+$/, "")
+const terminalServiceUrl = (process.env.TERMINAL_SERVICE || "http://localhost:8005").replace(/\/+$/, "")
+const paymentServiceUrl = (process.env.PAYMENT_SERVICE || "http://localhost:8006").replace(/\/+$/, "")
+
+const HEALTH_TARGETS = [
+  ["auth", authServiceUrl],
+  ["project", projectServiceUrl],
+  ["file", fileServiceUrl],
+  ["ai", aiServiceUrl],
+  ["terminal", terminalServiceUrl],
+  ["payment", paymentServiceUrl],
+]
+
+const probeServiceHealth = async (url) => {
+  try {
+    const response = await fetch(`${url}/health`, {
+      signal: AbortSignal.timeout(2500),
+    })
+    return { ok: response.ok, status: response.status }
+  } catch (error) {
+    return { ok: false, error: error?.message || "unreachable" }
+  }
+}
+
+const probeRedisHealth = async () => {
+  try {
+    const pong = await Promise.race([
+      redis.ping(),
+      new Promise((_, reject) =>
+        setTimeout(() => reject(new Error("timeout")), 2500)
+      ),
+    ])
+    return { ok: pong === "PONG" }
+  } catch (error) {
+    return { ok: false, error: error?.message || "unreachable" }
+  }
+}
 
 const parseSessionCookie = (cookieHeader = "") => {
   if (!cookieHeader) return null
@@ -45,13 +84,33 @@ const server = http.createServer(app)
 const authLimiter = createRateLimiter({ windowSec: 60, maxRequests: 30, prefix: "rl:auth" })
 const aiLimiter = createRateLimiter({ windowSec: 60, maxRequests: 15, prefix: "rl:ai" })
 
-app.use("/api/auth", authLimiter, createProxy(process.env.AUTH_SERVICE || "http://localhost:8001", "auth"))
-app.use("/api/project", protect, proxyWithHeader(process.env.PROJECT_SERVICE || "http://localhost:8002", "project"))
-app.use("/api/file", protect, proxyWithHeader(process.env.FILE_SERVICE || "http://localhost:8003", "file"))
-app.use("/api/ai", protect, aiLimiter, proxyWithHeader(process.env.AI_SERVICE || "http://localhost:8004", "ai"))
+app.use("/api/auth", authLimiter, createProxy(authServiceUrl, "auth"))
+app.use("/api/project", protect, proxyWithHeader(projectServiceUrl, "project"))
+app.use("/api/file", protect, proxyWithHeader(fileServiceUrl, "file"))
+app.use("/api/ai", protect, aiLimiter, proxyWithHeader(aiServiceUrl, "ai"))
 app.use("/api/terminal", protect, createProxy(terminalServiceUrl, "terminal"))
-app.use("/api/payment", protect, proxyWithHeader(process.env.PAYMENT_SERVICE || "http://localhost:8006", "payment"))
+app.use("/api/payment", protect, proxyWithHeader(paymentServiceUrl, "payment"))
 app.get("/api/me", protect, getCurrentUser)
+
+app.get("/api/health", async (req, res) => {
+  const [redisResult, ...serviceResults] = await Promise.all([
+    probeRedisHealth(),
+    ...HEALTH_TARGETS.map(([, url]) => probeServiceHealth(url)),
+  ])
+
+  const services = { redis: redisResult }
+  HEALTH_TARGETS.forEach(([name], idx) => {
+    services[name] = serviceResults[idx]
+  })
+
+  const allHealthy = Object.values(services).every((entry) => entry.ok)
+  res.status(allHealthy ? 200 : 503).json({
+    status: allHealthy ? "ok" : "degraded",
+    service: "gateway",
+    timestamp: new Date().toISOString(),
+    services,
+  })
+})
 
 const socketProxy = httpProxy.createProxyServer({
   target: terminalServiceUrl,

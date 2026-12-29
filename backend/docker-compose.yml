@@ -1,5 +1,148 @@
 services:
   redis:
-    image: redis
+    image: redis:7-alpine
     ports:
-      - 6379:6379
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  auth:
+    build:
+      context: .
+      dockerfile: services/auth/Dockerfile
+    ports:
+      - "8001:8001"
+    env_file:
+      - ./services/auth/.env
+    environment:
+      REDIS_URL: redis://redis:6379
+    volumes:
+      - ./services/auth/serviceAccountKey.json:/app/services/auth/serviceAccountKey.json:ro
+    depends_on:
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+
+  project:
+    build:
+      context: .
+      dockerfile: services/project/Dockerfile
+    ports:
+      - "8002:8002"
+    env_file:
+      - ./services/project/.env
+    environment:
+      REDIS_URL: redis://redis:6379
+      FILE_SERVICE_URL: http://file:8003
+    depends_on:
+      redis:
+        condition: service_healthy
+      file:
+        condition: service_started
+    restart: unless-stopped
+
+  file:
+    build:
+      context: .
+      dockerfile: services/file/Dockerfile
+    ports:
+      - "8003:8003"
+    env_file:
+      - ./services/file/.env
+    restart: unless-stopped
+
+  ai:
+    build:
+      context: .
+      dockerfile: services/ai/Dockerfile
+    ports:
+      - "8004:8004"
+    env_file:
+      - ./services/ai/.env
+    environment:
+      FILE_SERVICE_URL: http://file:8003
+      AUTH_SERVICE: http://auth:8001
+    depends_on:
+      auth:
+        condition: service_started
+      file:
+        condition: service_started
+    restart: unless-stopped
+
+  terminal:
+    build:
+      context: .
+      dockerfile: services/terminal/Dockerfile
+    ports:
+      - "8005:8005"
+    env_file:
+      - ./services/terminal/.env
+    environment:
+      REDIS_URL: redis://redis:6379
+      FILE_SERVICE_URL: http://file:8003
+    depends_on:
+      redis:
+        condition: service_healthy
+      file:
+        condition: service_started
+    restart: unless-stopped
+
+  payment:
+    build:
+      context: .
+      dockerfile: services/payment/Dockerfile
+    ports:
+      - "8006:8006"
+    env_file:
+      - ./services/payment/.env
+    environment:
+      REDIS_URL: redis://redis:6379
+      AUTH_SERVICE: http://auth:8001
+    depends_on:
+      redis:
+        condition: service_healthy
+      auth:
+        condition: service_started
+    restart: unless-stopped
+
+  gateway:
+    build:
+      context: .
+      dockerfile: gateway/Dockerfile
+    ports:
+      - "8000:8000"
+    env_file:
+      - ./gateway/.env
+    environment:
+      REDIS_URL: redis://redis:6379
+      AUTH_SERVICE: http://auth:8001
+      PROJECT_SERVICE: http://project:8002
+      FILE_SERVICE: http://file:8003
+      AI_SERVICE: http://ai:8004
+      TERMINAL_SERVICE: http://terminal:8005
+      PAYMENT_SERVICE: http://payment:8006
+    depends_on:
+      redis:
+        condition: service_healthy
+      auth:
+        condition: service_started
+      project:
+        condition: service_started
+      file:
+        condition: service_started
+      ai:
+        condition: service_started
+      terminal:
+        condition: service_started
+      payment:
+        condition: service_started
+    restart: unless-stopped
+
+volumes:
+  redis_data:
