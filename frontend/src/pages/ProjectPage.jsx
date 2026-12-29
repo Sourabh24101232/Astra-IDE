@@ -105,7 +105,11 @@ function ProjectPage() {
 
         <div
           className={`${
-            mobilePane === "editor" ? "flex" : "hidden"
+            mobilePane === "editor" ||
+            mobilePane === "preview" ||
+            mobilePane === "terminal"
+              ? "flex"
+              : "hidden"
           } relative w-full min-w-0 flex-1 flex-col overflow-hidden border-x border-white/[0.05] md:flex`}
         >
           <div className="pointer-events-none absolute top-2 right-2 z-40 flex items-center gap-1.5 sm:top-3 sm:right-4 sm:gap-2">
@@ -216,7 +220,10 @@ function ProjectPage() {
             {showBottomPanel && (
               <BottomPanel
                 projectId={id}
-                onClose={() => setShowBottomPanel(false)}
+                onClose={() => {
+                  setShowBottomPanel(false)
+                  setMobilePane((pane) => (pane === "terminal" ? "editor" : pane))
+                }}
               />
             )}
           </AnimatePresence>
@@ -224,7 +231,7 @@ function ProjectPage() {
 
         <div
           className={`${
-            mobilePane === "chat" ? "flex" : "hidden"
+            mobilePane === "ai" ? "flex" : "hidden"
           } w-full md:flex md:w-auto`}
         >
           <AnimatePresence initial={false}>
@@ -239,7 +246,10 @@ function ProjectPage() {
                 <AiChat
                   projectId={id}
                   reloadTree={loadTree}
-                  onClose={() => setShowAiChat(false)}
+                  onClose={() => {
+                    setShowAiChat(false)
+                    setMobilePane((pane) => (pane === "ai" ? "editor" : pane))
+                  }}
                 />
               </motion.div>
             )}
@@ -247,54 +257,75 @@ function ProjectPage() {
         </div>
       </div>
 
-      <div className="flex items-center justify-around border-t border-white/[0.06] bg-[#0f0f12] py-2 md:hidden">
+      <div className="flex items-center justify-around border-t border-white/[0.06] bg-[#0f0f12] px-1 py-2 md:hidden">
         <button
           type="button"
           onClick={() => {
             setMobilePane("explorer")
             setShowExplorer(true)
           }}
-          className={`flex flex-col items-center gap-1 px-4 py-1 text-[11px] font-medium transition-colors ${
+          className={`flex flex-1 flex-col items-center gap-1 py-1 text-[10.5px] font-medium transition-colors ${
             mobilePane === "explorer" ? "text-white" : "text-zinc-500"
           }`}
         >
-          <Files size={18} />
+          <Files size={17} />
           Files
         </button>
 
         <button
           type="button"
-          onClick={() => setMobilePane("editor")}
-          className={`flex flex-col items-center gap-1 px-4 py-1 text-[11px] font-medium transition-colors ${
+          onClick={() => {
+            setMobilePane("editor")
+            setShowPreview(false)
+            setIsPreviewFullScreen(false)
+          }}
+          className={`flex flex-1 flex-col items-center gap-1 py-1 text-[10.5px] font-medium transition-colors ${
             mobilePane === "editor" ? "text-white" : "text-zinc-500"
           }`}
         >
-          <Code2 size={18} />
+          <Code2 size={17} />
           Editor
         </button>
 
         <button
           type="button"
           onClick={() => {
-            setMobilePane("chat")
-            setShowAiChat(true)
+            setMobilePane("preview")
+            setShowPreview(true)
           }}
-          className={`flex flex-col items-center gap-1 px-4 py-1 text-[11px] font-medium transition-colors ${
-            mobilePane === "chat" ? "text-white" : "text-zinc-500"
+          className={`flex flex-1 flex-col items-center gap-1 py-1 text-[10.5px] font-medium transition-colors ${
+            mobilePane === "preview" ? "text-white" : "text-zinc-500"
           }`}
         >
-          <Bot size={18} />
-          AI Chat
+          <Eye size={17} />
+          Preview
         </button>
 
         <button
           type="button"
-          onClick={() => setShowBottomPanel((v) => !v)}
-          className={`flex flex-col items-center gap-1 px-4 py-1 text-[11px] font-medium transition-colors ${
-            showBottomPanel ? "text-white" : "text-zinc-500"
+          onClick={() => {
+            setMobilePane("ai")
+            setShowAiChat(true)
+          }}
+          className={`flex flex-1 flex-col items-center gap-1 py-1 text-[10.5px] font-medium transition-colors ${
+            mobilePane === "ai" ? "text-white" : "text-zinc-500"
           }`}
         >
-          <TerminalSquare size={18} />
+          <Bot size={17} />
+          AI
+        </button>
+
+        <button
+          type="button"
+          onClick={() => {
+            setShowBottomPanel(true)
+            setMobilePane("terminal")
+          }}
+          className={`flex flex-1 flex-col items-center gap-1 py-1 text-[10.5px] font-medium transition-colors ${
+            mobilePane === "terminal" ? "text-white" : "text-zinc-500"
+          }`}
+        >
+          <TerminalSquare size={17} />
           Terminal
         </button>
       </div>
