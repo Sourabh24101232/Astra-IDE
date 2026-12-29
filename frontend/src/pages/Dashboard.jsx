@@ -99,6 +99,15 @@ function Dashboard() {
     }
   }, [activeSession, userData, dispatch])
 
+  useEffect(() => {
+    if (!mobileSideBarOpen) return undefined
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") setMobileSidebarOpen(false)
+    }
+    window.addEventListener("keydown", handleKeyDown)
+    return () => window.removeEventListener("keydown", handleKeyDown)
+  }, [mobileSideBarOpen])
+
   if (!userData) {
     return (
       <div className="relative min-h-screen w-full overflow-hidden bg-[#09090b] text-white">
@@ -227,8 +236,8 @@ function Dashboard() {
                 onClick={() => setMobileSidebarOpen(false)}
                 className="absolute inset-0 bg-black/40 backdrop-blur-sm"
               />
-              <div className="absolute top-0 left-0 h-full w-72 max-w-[80vw] bg-slate-50 shadow-2xl dark:bg-[#0a0a10]">
-                <div className="flex items-center justify-between border-b border-slate-200/70 px-4 py-4 dark:border-white/[0.07]">
+              <div className="absolute top-0 left-0 flex h-full w-72 max-w-[80vw] flex-col bg-slate-50 shadow-2xl dark:bg-[#0a0a10]">
+                <div className="flex shrink-0 items-center justify-between border-b border-slate-200/70 px-4 py-4 dark:border-white/[0.07]">
                   <span className="text-[13.5px] font-semibold text-slate-900 dark:text-white">
                     Menu
                   </span>
@@ -241,13 +250,15 @@ function Dashboard() {
                     <X size={18} />
                   </button>
                 </div>
-                <SideBar
-                  activeSession={activeSession}
-                  setActiveSession={(session) => {
-                    setActiveSession(session)
-                    setMobileSidebarOpen(false)
-                  }}
-                />
+                <div className="min-h-0 flex-1 overflow-y-auto">
+                  <SideBar
+                    activeSession={activeSession}
+                    setActiveSession={(session) => {
+                      setActiveSession(session)
+                      setMobileSidebarOpen(false)
+                    }}
+                  />
+                </div>
               </div>
             </div>
           )}
@@ -256,6 +267,7 @@ function Dashboard() {
             <button
               type="button"
               onClick={() => setMobileSidebarOpen(true)}
+              aria-expanded={mobileSideBarOpen}
               className="mb-4 flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-[12.5px] font-medium text-slate-600 shadow-sm md:hidden dark:border-white/[0.08] dark:bg-white/[0.04] dark:text-slate-300"
             >
               <Menu size={14} />
@@ -264,7 +276,7 @@ function Dashboard() {
 
             <div className="mb-6 flex flex-col gap-3 sm:mb-8 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
               <div>
-                <h1 className="flex items-center gap-2 text-[26px] font-bold text-slate-900 dark:text-white">
+                <h1 className="flex flex-wrap items-center gap-2 text-[22px] font-bold text-slate-900 sm:text-[26px] dark:text-white">
                   Welcome Back, {userData?.name?.split(" ")[0] || "User"}
                   <span>👋</span>
                 </h1>

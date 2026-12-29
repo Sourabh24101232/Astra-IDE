@@ -8,7 +8,7 @@ function SideBar({ activeSession, setActiveSession }) {
   const { userData } = useSelector((state) => state.user)
 
   return (
-    <div className="flex h-full w-64 shrink-0 flex-col border-r border-slate-200/70 bg-white/60 px-3 py-5 font-sans backdrop-blur-xl transition-colors duration-300 dark:border-white/[0.06] dark:bg-white/[0.02]">
+    <div className="flex h-full w-full shrink-0 flex-col overflow-y-auto border-r border-slate-200/70 bg-white/60 px-3 py-5 font-sans backdrop-blur-xl transition-colors duration-300 md:w-64 dark:border-white/[0.06] dark:bg-white/[0.02]">
       <div className="flex flex-col gap-1">
         <motion.div
           whileTap={{ scale: 0.97 }}
