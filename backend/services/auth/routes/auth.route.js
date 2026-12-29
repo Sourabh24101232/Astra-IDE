@@ -1,5 +1,7 @@
 import express from "express"
 import {
+  addCredits,
+  deductCredits,
   forgotPassword,
   linkedinAuth,
   linkedinCallback,
@@ -22,5 +24,7 @@ router.get("/linkedin/callback", linkedinCallback)
 router.post("/forgot-password", forgotPassword)
 router.post("/verify-otp", verifyOtp)
 router.post("/reset-password", resetPassword)
+router.post("/user/deduct-credits", deductCredits)
+router.post("/user/add-credits", addCredits)
 
 export default router

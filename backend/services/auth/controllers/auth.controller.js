@@ -10,7 +10,31 @@ import {
   clearSessionCookie,
   createSessionAndCookie,
   invalidateUserSession,
+  sanitizeUser,
 } from "../utils/session.js"
+
+const SESSION_TTL_SECONDS = 7 * 24 * 60 * 60
+
+const isAuthorizedInternal = (req) => {
+  const expected = process.env.INTERNAL_SERVICE_SECRET
+  const provided = req.headers["x-internal-secret"]
+  if (!expected || typeof provided !== "string") return false
+  const a = Buffer.from(expected)
+  const b = Buffer.from(provided)
+  if (a.length !== b.length) return false
+  return crypto.timingSafeEqual(a, b)
+}
+
+const syncUserSession = async (user) => {
+  const sessionId = await redis.get(`user-session-${user._id}`)
+  if (!sessionId) return
+  await redis.set(
+    `session-${sessionId}`,
+    JSON.stringify(sanitizeUser(user)),
+    "EX",
+    SESSION_TTL_SECONDS
+  )
+}
 
 const FIREBASE_PROVIDER_MAP = {
   "google.com": "google",
@@ -438,5 +462,71 @@ export const resetPassword = async (req, res) => {
     return res.status(200).json({ message: "Password reset successfully" })
   } catch (error) {
     return res.status(500).json({ message: `resetPassword error ${error}` })
+  }
+}
+
+export const deductCredits = async (req, res) => {
+  try {
+    if (!isAuthorizedInternal(req)) {
+      return res.status(403).json({ message: "forbidden" })
+    }
+
+    const { userId, amount } = req.body || {}
+    const numericAmount = Number(amount)
+    if (!userId || !Number.isFinite(numericAmount) || numericAmount <= 0) {
+      return res
+        .status(400)
+        .json({ message: "userId and positive amount are required" })
+    }
+
+    const user = await User.findOneAndUpdate(
+      { _id: userId, credits: { $gte: numericAmount } },
+      { $inc: { credits: -numericAmount } },
+      { returnDocument: "after" }
+    )
+
+    if (!user) {
+      const exists = await User.exists({ _id: userId })
+      if (!exists) {
+        return res.status(404).json({ message: "user not found" })
+      }
+      return res.status(402).json({ message: "insufficient credits" })
+    }
+
+    await syncUserSession(user)
+    return res.status(200).json({ credits: user.credits })
+  } catch (error) {
+    return res.status(500).json({ message: `deductCredits error ${error}` })
+  }
+}
+
+export const addCredits = async (req, res) => {
+  try {
+    if (!isAuthorizedInternal(req)) {
+      return res.status(403).json({ message: "forbidden" })
+    }
+
+    const { userId, credits, amount } = req.body || {}
+    const numericCredits = Number(credits ?? amount)
+    if (!userId || !Number.isFinite(numericCredits) || numericCredits <= 0) {
+      return res
+        .status(400)
+        .json({ message: "userId and positive credits are required" })
+    }
+
+    const user = await User.findByIdAndUpdate(
+      userId,
+      { $inc: { credits: numericCredits } },
+      { returnDocument: "after" }
+    )
+
+    if (!user) {
+      return res.status(404).json({ message: "user not found" })
+    }
+
+    await syncUserSession(user)
+    return res.status(200).json({ credits: user.credits })
+  } catch (error) {
+    return res.status(500).json({ message: `addCredits error ${error}` })
   }
 }
