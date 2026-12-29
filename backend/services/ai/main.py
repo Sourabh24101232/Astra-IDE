@@ -8,12 +8,14 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import StreamingResponse
 from langchain_core.messages import AIMessage, HumanMessage, ToolMessage
 
-from app import chat_store
+from app import auth_client, chat_store
+from app.auth_client import AuthServiceError, InsufficientCreditsError
 from app.config import settings
 from app.graph.graph import GRAPH_CONFIG, build_graph
 from app.schemas import ChatRequest, HistoryMessage
 
 logger = logging.getLogger("astra-ide-ai")
+AI_REQUEST_CREDIT_COST = 10
 
 
 @asynccontextmanager
@@ -109,6 +111,20 @@ async def chat(payload: ChatRequest, request: Request):
         raise HTTPException(status_code=400, detail="message is required")
 
     try:
+        remaining_credits = await auth_client.deduct_credits(
+            user_id=user_id,
+            amount=AI_REQUEST_CREDIT_COST,
+        )
+    except InsufficientCreditsError:
+        raise HTTPException(
+            status_code=402,
+            detail="Insufficient credits. Please upgrade your plan to continue.",
+        )
+    except AuthServiceError as exc:
+        status = exc.status_code if exc.status_code in (400, 404) else 502
+        raise HTTPException(status_code=status, detail=str(exc))
+
+    try:
         await chat_store.save_message(
             project_id=project_id,
             user_id=user_id,
@@ -125,7 +141,14 @@ async def chat(payload: ChatRequest, request: Request):
         plan_text = ""
         review_info: dict[str, Any] | None = None
 
-        yield _sse_event("start", {"success": True, "message": "AI Started"})
+        yield _sse_event(
+            "start",
+            {
+                "success": True,
+                "message": "AI Started",
+                "credits": remaining_credits,
+            },
+        )
 
         try:
             graph = build_graph(project_id=project_id, user_id=user_id)
@@ -266,9 +289,24 @@ async def chat(payload: ChatRequest, request: Request):
 
         except Exception as exc:
             logger.exception("AI stream error")
+            refunded = False
+            try:
+                await auth_client.add_credits(
+                    user_id=user_id,
+                    credits=AI_REQUEST_CREDIT_COST,
+                )
+                refunded = True
+            except Exception as refund_exc:
+                logger.warning(
+                    "Failed to refund credits for user %s: %s", user_id, refund_exc
+                )
             yield _sse_event(
                 "error",
-                {"success": False, "message": str(exc) or "AI request failed."},
+                {
+                    "success": False,
+                    "message": str(exc) or "AI request failed.",
+                    "refunded": refunded,
+                },
             )
 
     return StreamingResponse(
