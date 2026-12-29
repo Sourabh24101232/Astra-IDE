@@ -4,6 +4,7 @@ import { useDispatch } from "react-redux"
 import Dashboard from "./pages/Dashboard"
 import ProjectPage from "./pages/ProjectPage"
 import Plan from "./pages/Plan"
+import NotFound from "./pages/NotFound"
 import { me } from "./features/me"
 import { setUserData } from "./redux/userSlice"
 
@@ -30,6 +31,7 @@ function App() {
         <Route path="/" element={<Dashboard />} />
         <Route path="/project/:id" element={<ProjectPage />} />
         <Route path="/plan" element={<Plan />} />
+        <Route path="*" element={<NotFound />} />
       </Routes>
     </BrowserRouter>
   )

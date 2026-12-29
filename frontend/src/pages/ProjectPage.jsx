@@ -18,6 +18,7 @@ import Preview from "../components/Preview"
 import Editor from "../components/Editor"
 import AiChat from "../components/AiChat"
 import BottomPanel from "../components/BottomPanel"
+import NotFound from "./NotFound"
 import { getProjectById } from "../features/project"
 import { getTree } from "../features/file"
 import { setCurrentProject } from "../redux/projectSlice"
@@ -33,6 +34,7 @@ function ProjectPage() {
   const [openTabs, setOpenTabs] = useState([])
   const [activeTab, setActiveTab] = useState(null)
   const [showBottomPanel, setShowBottomPanel] = useState(false)
+  const [missingProjectId, setMissingProjectId] = useState(null)
   const dispatch = useDispatch()
 
   const loadTree = useCallback(async () => {
@@ -49,6 +51,13 @@ function ProjectPage() {
         getTree(id),
       ])
       if (cancelled) return
+      if (!projectData) {
+        setMissingProjectId(id)
+        dispatch(setCurrentProject(null))
+        setTree([])
+        return
+      }
+      setMissingProjectId(null)
       dispatch(setCurrentProject(projectData))
       setTree(Array.isArray(treeData) ? treeData : [])
     }
@@ -58,6 +67,16 @@ function ProjectPage() {
       cancelled = true
     }
   }, [id, dispatch])
+
+  if (missingProjectId === id) {
+    return (
+      <NotFound
+        title="Uh oh, project not found"
+        description="This project doesn't exist, was deleted, or you don't have access to it. Don't be sad, it will be okay."
+        codeLabel="404 PROJECT NOT FOUND"
+      />
+    )
+  }
 
   const openFile = (file) => {
     const exist = openTabs.find((tab) => tab._id === file._id)
