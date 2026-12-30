@@ -134,6 +134,7 @@ socketProxy.on("error", (err, req, resOrSocket) => {
 })
 
 app.use("/socket.io", protect, (req, res) => {
+  req.url = req.originalUrl
   socketProxy.web(req, res, { target: terminalServiceUrl })
 })
 
