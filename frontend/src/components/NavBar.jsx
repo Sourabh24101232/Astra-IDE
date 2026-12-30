@@ -1,15 +1,11 @@
-import { useEffect, useState } from "react"
-import { ChevronDown, LogOut } from "lucide-react"
-import { FiMoon } from "react-icons/fi"
-import { IoSunnyOutline } from "react-icons/io5"
+import { useState } from "react"
+import { ChevronDown, LogOut, Moon, Sun } from "lucide-react"
 import { logout } from "../features/logout"
+import { useTheme } from "../hooks/useTheme"
+import BrandLogo from "./BrandLogo"
 
 function NavBar({ userData, onLogout }) {
-  const [isDark, setIsDark] = useState(() => {
-    if (typeof window === "undefined") return true
-    const theme = window.localStorage.getItem("theme")
-    return theme ? theme === "dark" : true
-  })
+  const { isDark, toggleTheme } = useTheme()
   const [menuOpen, setMenuOpen] = useState(false)
 
   const name = userData?.name || "Guest"
@@ -27,32 +23,22 @@ function NavBar({ userData, onLogout }) {
     onLogout?.()
   }
 
-  useEffect(() => {
-    document.documentElement.classList.toggle("dark", isDark)
-  }, [isDark])
-
-  const toggleTheme = () => {
-    const next = !isDark
-    setIsDark(next)
-    window.localStorage.setItem("theme", next ? "dark" : "light")
-  }
-
   return (
     <header className="flex h-14 w-full shrink-0 items-center justify-between border-b border-zinc-200 bg-white px-4 transition-colors duration-200 sm:px-6 dark:border-white/[0.08] dark:bg-[#0A0A0B]">
-      <div className="flex shrink-0 items-center gap-2.5">
-        <span className="font-display text-[15px] font-semibold tracking-tight text-zinc-950 dark:text-white">
-          Astra IDE
-        </span>
-      </div>
+      <BrandLogo
+        size={24}
+        textClassName="text-[15px] text-zinc-950 dark:text-white"
+      />
 
       <div className="flex shrink-0 items-center gap-1.5">
         <button
           type="button"
           onClick={toggleTheme}
-          aria-label="Toggle theme"
+          title={isDark ? "Switch to light mode" : "Switch to dark mode"}
+          aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
           className="flex h-8 w-8 items-center justify-center rounded-md text-zinc-500 transition-colors hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-white/[0.06] dark:hover:text-white"
         >
-          {isDark ? <FiMoon size={16} /> : <IoSunnyOutline size={16} />}
+          {isDark ? <Sun size={16} strokeWidth={1.75} /> : <Moon size={16} strokeWidth={1.75} />}
         </button>
 
         <div className="relative ml-1">

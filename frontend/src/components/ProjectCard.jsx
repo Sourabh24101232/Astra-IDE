@@ -1,14 +1,16 @@
 import { useState } from "react"
-import { Star, Trash2 } from "lucide-react"
+import { Pencil, Star, Trash2 } from "lucide-react"
 import { deleteProject, toggleStar } from "../features/project"
 import { useDispatch } from "react-redux"
 import { setDeleteProject, starProject } from "../redux/projectSlice"
 import { useNavigate } from "react-router-dom"
+import EditProjectModal from "./EditProjectModal"
 
 function ProjectCard({ project }) {
   const [loadingStar, setLoadingStar] = useState(false)
   const [loadingDelete, setLoadingDelete] = useState(false)
   const [confirmDelete, setConfirmDelete] = useState(false)
+  const [editOpen, setEditOpen] = useState(false)
   const dispatch = useDispatch()
   const navigate = useNavigate()
 
@@ -33,18 +35,20 @@ function ProjectCard({ project }) {
   }
 
   return (
-    <div
-      role="button"
-      tabIndex={0}
-      onClick={() => navigate(`/project/${project?._id}`)}
-      onKeyDown={(e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault()
-          navigate(`/project/${project?._id}`)
-        }
-      }}
-      className="group relative flex cursor-pointer flex-col rounded-lg border border-zinc-200 bg-white p-4 transition-colors hover:border-zinc-300 hover:bg-zinc-50/70 dark:border-white/[0.08] dark:bg-[#111113] dark:hover:border-white/[0.16] dark:hover:bg-[#151518]"
-    >
+    <>
+      <div
+        role="button"
+        tabIndex={0}
+        onClick={() => navigate(`/project/${project?._id}`)}
+        onKeyDown={(e) => {
+          if (e.target !== e.currentTarget) return
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault()
+            navigate(`/project/${project?._id}`)
+          }
+        }}
+        className="group relative flex cursor-pointer flex-col rounded-lg border border-zinc-200 bg-white p-4 transition-colors hover:border-zinc-300 hover:bg-zinc-50/70 dark:border-white/[0.08] dark:bg-[#111113] dark:hover:border-white/[0.16] dark:hover:bg-[#151518]"
+      >
       <div className="flex items-start justify-between gap-2">
         <h3 className="truncate font-display text-[14px] font-semibold tracking-tight text-zinc-950 dark:text-zinc-100">
           {project.name}
@@ -101,17 +105,37 @@ function ProjectCard({ project }) {
             </button>
           </div>
         ) : (
-          <button
-            type="button"
-            aria-label="Delete project"
-            onClick={() => setConfirmDelete(true)}
-            className="rounded p-1 text-zinc-400 opacity-0 transition-opacity hover:bg-red-50 hover:text-red-600 group-hover:opacity-100 dark:text-zinc-600 dark:hover:bg-red-500/10 dark:hover:text-red-400"
-          >
-            <Trash2 size={13} strokeWidth={1.75} />
-          </button>
+          <div className="flex items-center gap-0.5 opacity-0 transition-opacity group-hover:opacity-100">
+            <button
+              type="button"
+              title="Rename / edit project"
+              aria-label="Edit project"
+              onClick={() => setEditOpen(true)}
+              className="rounded p-1 text-zinc-400 transition-colors hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-500 dark:hover:bg-white/[0.08] dark:hover:text-zinc-100"
+            >
+              <Pencil size={13} strokeWidth={1.75} />
+            </button>
+            <button
+              type="button"
+              title="Delete project"
+              aria-label="Delete project"
+              onClick={() => setConfirmDelete(true)}
+              className="rounded p-1 text-zinc-400 transition-colors hover:bg-red-50 hover:text-red-600 dark:text-zinc-500 dark:hover:bg-red-500/10 dark:hover:text-red-400"
+            >
+              <Trash2 size={13} strokeWidth={1.75} />
+            </button>
+          </div>
         )}
       </div>
-    </div>
+      </div>
+
+      {editOpen && (
+        <EditProjectModal
+          project={project}
+          onClose={() => setEditOpen(false)}
+        />
+      )}
+    </>
   )
 }
 

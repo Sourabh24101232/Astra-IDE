@@ -2,7 +2,6 @@ import { useEffect, useState } from "react"
 import { useDispatch, useSelector } from "react-redux"
 import {
   Bot,
-  Code2,
   Eye,
   Folder,
   Loader2,
@@ -12,6 +11,7 @@ import {
   X,
 } from "lucide-react"
 import NavBar from "../components/NavBar"
+import BrandLogo from "../components/BrandLogo"
 import AuthCard from "../components/auth/AuthCard"
 import SideBar from "../components/SideBar"
 import ProjectCard from "../components/ProjectCard"
@@ -112,14 +112,7 @@ function Dashboard() {
       <div className="min-h-screen w-full bg-[#0A0A0B] text-zinc-100">
         <div className="mx-auto grid min-h-screen max-w-5xl grid-cols-1 items-center gap-12 px-6 py-12 lg:grid-cols-2 lg:gap-16">
           <div className="hidden flex-col lg:flex">
-            <div className="flex items-center gap-2.5">
-              <div className="flex h-8 w-8 items-center justify-center rounded-md bg-blue-600">
-                <Code2 size={17} className="text-white" strokeWidth={2} />
-              </div>
-              <span className="font-display text-base font-semibold tracking-tight text-white">
-                Astra IDE
-              </span>
-            </div>
+            <BrandLogo size={30} textClassName="text-base text-white" />
 
             <h1 className="mt-8 font-display text-4xl leading-[1.12] font-semibold tracking-tight text-white">
               Write, run, and ship code from your browser.
@@ -154,13 +147,8 @@ function Dashboard() {
           </div>
 
           <div className="flex flex-col items-center justify-center gap-6">
-            <div className="flex items-center gap-2.5 lg:hidden">
-              <div className="flex h-8 w-8 items-center justify-center rounded-md bg-blue-600">
-                <Code2 size={17} className="text-white" strokeWidth={2} />
-              </div>
-              <span className="font-display text-lg font-semibold tracking-tight text-white">
-                Astra IDE
-              </span>
+            <div className="lg:hidden">
+              <BrandLogo size={30} textClassName="text-lg text-white" />
             </div>
 
             <AuthCard

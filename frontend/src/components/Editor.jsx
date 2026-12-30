@@ -4,6 +4,7 @@ import { Check, Circle, Loader2, Save, X } from "lucide-react"
 import MonacoEditor from "@monaco-editor/react"
 import { getFileIcon } from "../utils/customizeIcon"
 import { updateFile } from "../features/file"
+import { useTheme } from "../hooks/useTheme"
 
 const LANGUAGE_MAP = {
   js: "javascript",
@@ -36,6 +37,7 @@ const detectLanguage = (name = "", fallback = "plaintext") => {
 }
 
 function Editor({ activeTab, openTabs, setOpenTabs, setActiveTab }) {
+  const { isDark } = useTheme()
   const [saving, setSaving] = useState(false)
   const [justSaved, setJustSaved] = useState(false)
   const [drafts, setDrafts] = useState({})
@@ -116,13 +118,15 @@ function Editor({ activeTab, openTabs, setOpenTabs, setActiveTab }) {
 
   if (!activeTab) {
     return (
-      <div className="flex flex-1 flex-col items-center justify-center gap-3 bg-[#0a0a0c] text-zinc-600">
-        <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-white/[0.06] bg-white/[0.02]">
-          <Circle size={22} className="text-zinc-700" />
+      <div className="flex flex-1 flex-col items-center justify-center gap-3 bg-white text-zinc-500 transition-colors duration-200 dark:bg-[#0A0A0B] dark:text-zinc-600">
+        <div className="flex h-12 w-12 items-center justify-center rounded-lg border border-zinc-200 bg-zinc-50 dark:border-white/[0.08] dark:bg-white/[0.02]">
+          <Circle size={20} className="text-zinc-400 dark:text-zinc-700" />
         </div>
         <div className="flex flex-col items-center gap-1">
-          <span className="text-sm font-medium text-zinc-400">No File Open</span>
-          <span className="text-xs text-zinc-600">
+          <span className="font-display text-sm font-medium text-zinc-700 dark:text-zinc-400">
+            No file open
+          </span>
+          <span className="text-xs text-zinc-500 dark:text-zinc-600">
             Select a file from Explorer to start editing
           </span>
         </div>
@@ -135,8 +139,8 @@ function Editor({ activeTab, openTabs, setOpenTabs, setActiveTab }) {
   const activeDirty = isTabDirty(activeTab)
 
   return (
-    <div className="flex flex-1 flex-col bg-[#0a0a0c]">
-      <div className="flex h-10 shrink-0 items-center overflow-x-auto border-b border-white/[0.06] bg-[#111113]/90">
+    <div className="flex flex-1 flex-col bg-white transition-colors duration-200 dark:bg-[#0A0A0B]">
+      <div className="flex h-10 shrink-0 items-center overflow-x-auto border-b border-zinc-200 bg-zinc-50 dark:border-white/[0.08] dark:bg-[#0E0E10]">
         <AnimatePresence initial={false}>
           {openTabs.map((tab) => {
             const active = activeTab?._id === tab?._id
@@ -151,10 +155,10 @@ function Editor({ activeTab, openTabs, setOpenTabs, setActiveTab }) {
                 exit={{ opacity: 0, width: 0 }}
                 transition={{ duration: 0.15 }}
                 onClick={() => setActiveTab(tab)}
-                className={`group relative flex h-full cursor-pointer items-center gap-2 border-r border-white/[0.05] px-3.5 whitespace-nowrap transition-colors ${
+                className={`group relative flex h-full cursor-pointer items-center gap-2 border-r border-zinc-200 px-3.5 whitespace-nowrap transition-colors dark:border-white/[0.06] ${
                   active
-                    ? "bg-[#0a0a0c] text-white"
-                    : "text-zinc-500 hover:bg-white/[0.02] hover:text-zinc-300"
+                    ? "bg-white text-zinc-950 dark:bg-[#0A0A0B] dark:text-white"
+                    : "text-zinc-500 hover:bg-zinc-100 hover:text-zinc-800 dark:hover:bg-white/[0.03] dark:hover:text-zinc-300"
                 }`}
               >
                 <Icon size={14} className={color} />
@@ -163,11 +167,11 @@ function Editor({ activeTab, openTabs, setOpenTabs, setActiveTab }) {
                 <button
                   type="button"
                   aria-label={`Close ${tab?.name}`}
-                  className="relative flex h-4 w-4 items-center justify-center rounded text-zinc-500 hover:bg-white/10 hover:text-white"
+                  className="relative flex h-4 w-4 items-center justify-center rounded text-zinc-400 hover:bg-zinc-200 hover:text-zinc-900 dark:text-zinc-500 dark:hover:bg-white/10 dark:hover:text-white"
                   onClick={(e) => handleCloseTab(e, tab?._id)}
                 >
                   {dirty && (
-                    <span className="h-2 w-2 rounded-full bg-amber-400 group-hover:hidden" />
+                    <span className="h-2 w-2 rounded-full bg-amber-500 group-hover:hidden" />
                   )}
                   <X
                     size={13}
@@ -178,7 +182,7 @@ function Editor({ activeTab, openTabs, setOpenTabs, setActiveTab }) {
                 </button>
 
                 {active && (
-                  <div className="absolute inset-x-0 bottom-0 h-[2px] bg-blue-500" />
+                  <div className="absolute inset-x-0 bottom-0 h-[2px] bg-blue-600 dark:bg-blue-500" />
                 )}
               </motion.div>
             )
@@ -186,22 +190,22 @@ function Editor({ activeTab, openTabs, setOpenTabs, setActiveTab }) {
         </AnimatePresence>
       </div>
 
-      <div className="flex h-10 shrink-0 items-center justify-between gap-4 border-b border-white/[0.06] px-4">
-        <div className="flex items-center gap-2 text-zinc-400">
+      <div className="flex h-10 shrink-0 items-center justify-between gap-4 border-b border-zinc-200 px-4 dark:border-white/[0.08]">
+        <div className="flex items-center gap-2 text-zinc-600 dark:text-zinc-400">
           <ActiveIcon size={14} className={activeColor} />
           <span className="text-[13px]">{activeTab?.name}</span>
           {activeDirty && (
-            <span className="text-[11px] font-medium text-amber-400">
+            <span className="text-[11px] font-medium text-amber-600 dark:text-amber-400">
               • Unsaved
             </span>
           )}
         </div>
 
         <div className="flex items-center gap-2.5">
-          <span className="hidden rounded border border-white/[0.08] bg-white/[0.03] px-1.5 py-0.5 text-[10px] font-medium text-zinc-500 sm:inline">
+          <span className="hidden rounded border border-zinc-200 bg-zinc-50 px-1.5 py-0.5 font-mono text-[10px] font-medium text-zinc-500 sm:inline dark:border-white/[0.08] dark:bg-white/[0.03]">
             Ctrl+S
           </span>
-          <span className="hidden text-[11px] text-zinc-600 sm:inline">
+          <span className="hidden font-mono text-[11px] text-zinc-500 sm:inline dark:text-zinc-600">
             {detectedLanguage}
           </span>
           <button
@@ -253,7 +257,7 @@ function Editor({ activeTab, openTabs, setOpenTabs, setActiveTab }) {
       <div className="min-h-0 flex-1">
         <MonacoEditor
           height="100%"
-          theme="vs-dark"
+          theme={isDark ? "vs-dark" : "light"}
           language={detectedLanguage}
           value={currentCode}
           onChange={(value) => {

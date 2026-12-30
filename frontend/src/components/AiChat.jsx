@@ -21,6 +21,7 @@ import {
   X,
 } from "lucide-react"
 import { api } from "../utils/axios"
+import { useTheme } from "../hooks/useTheme"
 
 const TOOL_META = {
   folder_created: {
@@ -284,7 +285,7 @@ function ToolBadge({
   )
 }
 
-function DiffModal({ diff, onClose }) {
+function DiffModal({ diff, isDark, onClose }) {
   useEffect(() => {
     if (!diff) return undefined
     const handleKey = (e) => {
@@ -310,13 +311,13 @@ function DiffModal({ diff, onClose }) {
             exit={{ opacity: 0, scale: 0.96, y: 8 }}
             transition={{ duration: 0.16, ease: "easeOut" }}
             onClick={(e) => e.stopPropagation()}
-            className="flex h-[80vh] w-full max-w-5xl flex-col overflow-hidden rounded-xl border border-white/10 bg-[#111113] shadow-2xl"
+            className="flex h-[80vh] w-full max-w-5xl flex-col overflow-hidden rounded-xl border border-zinc-200 bg-white shadow-xl dark:border-white/10 dark:bg-[#111113] dark:shadow-2xl"
           >
-            <div className="flex h-11 shrink-0 items-center justify-between border-b border-white/[0.08] px-4">
-              <div className="flex items-center gap-2 text-xs font-semibold text-zinc-200">
-                <FileDiff size={15} className="text-sky-400" />
+            <div className="flex h-11 shrink-0 items-center justify-between border-b border-zinc-200 px-4 dark:border-white/[0.08]">
+              <div className="flex items-center gap-2 text-xs font-semibold text-zinc-900 dark:text-zinc-200">
+                <FileDiff size={15} className="text-blue-600 dark:text-blue-400" />
                 <span>{diff.name}</span>
-                <span className="rounded bg-white/[0.06] px-1.5 py-0.5 text-[10px] font-medium text-zinc-400">
+                <span className="rounded bg-zinc-100 px-1.5 py-0.5 text-[10px] font-medium text-zinc-600 dark:bg-white/[0.06] dark:text-zinc-400">
                   {diff.isNew ? "Created" : "Modified"}
                 </span>
               </div>
@@ -324,7 +325,7 @@ function DiffModal({ diff, onClose }) {
                 type="button"
                 onClick={onClose}
                 aria-label="Close diff preview"
-                className="rounded-md p-1 text-zinc-400 hover:bg-white/[0.08] hover:text-white"
+                className="rounded-md p-1 text-zinc-500 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-white/[0.08] dark:hover:text-white"
               >
                 <X size={15} />
               </button>
@@ -334,7 +335,7 @@ function DiffModal({ diff, onClose }) {
                 original={diff.beforeContent}
                 modified={diff.afterContent}
                 language={diff.language}
-                theme="vs-dark"
+                theme={isDark ? "vs-dark" : "light"}
                 options={{
                   readOnly: true,
                   renderSideBySide: true,
@@ -352,6 +353,7 @@ function DiffModal({ diff, onClose }) {
 }
 
 function AiChat({ projectId, reloadTree, onClose }) {
+  const { isDark } = useTheme()
   const [messages, setMessages] = useState([])
   const [message, setMessage] = useState("")
   const [loading, setLoading] = useState(false)
@@ -648,10 +650,10 @@ function AiChat({ projectId, reloadTree, onClose }) {
   const activeLabel = AGENT_META[activeAgent]?.label || "AI"
 
   return (
-    <div className="flex h-full w-full shrink-0 flex-col border-l border-white/[0.08] bg-[#111113] md:w-[340px]">
-      <div className="flex h-10 shrink-0 items-center justify-between border-b border-white/[0.08] px-3">
-        <span className="flex items-center gap-1.5 text-[11px] font-medium tracking-wider text-zinc-400 uppercase">
-          <Bot size={14} className="text-blue-400" />
+    <div className="flex h-full w-full shrink-0 flex-col bg-zinc-50/70 transition-colors duration-200 dark:bg-[#111113]">
+      <div className="flex h-10 shrink-0 items-center justify-between border-b border-zinc-200 px-3 dark:border-white/[0.08]">
+        <span className="flex items-center gap-1.5 text-[11px] font-medium tracking-wider text-zinc-600 uppercase dark:text-zinc-400">
+          <Bot size={14} className="text-blue-600 dark:text-blue-400" />
           Astra IDE Chat
         </span>
         <div className="flex items-center gap-1">
@@ -661,7 +663,7 @@ function AiChat({ projectId, reloadTree, onClose }) {
             disabled={clearing || loading || messages.length === 0}
             title="Clear chat history"
             aria-label="Clear chat history"
-            className="rounded p-1 text-zinc-500 transition-colors hover:bg-white/[0.06] hover:text-red-400 disabled:cursor-not-allowed disabled:opacity-40"
+            className="rounded p-1 text-zinc-500 transition-colors hover:bg-zinc-200/70 hover:text-red-600 disabled:cursor-not-allowed disabled:opacity-40 dark:hover:bg-white/[0.06] dark:hover:text-red-400"
           >
             {clearing ? (
               <Loader2 size={13} className="animate-spin" />
@@ -674,7 +676,7 @@ function AiChat({ projectId, reloadTree, onClose }) {
               type="button"
               onClick={onClose}
               aria-label="Close AI chat"
-              className="rounded p-1 text-zinc-500 transition-colors hover:bg-white/[0.06] hover:text-zinc-200"
+              className="rounded p-1 text-zinc-500 transition-colors hover:bg-zinc-200/70 hover:text-zinc-900 dark:hover:bg-white/[0.06] dark:hover:text-zinc-200"
             >
               <X size={13} />
             </button>
@@ -692,7 +694,7 @@ function AiChat({ projectId, reloadTree, onClose }) {
 
         {!loadingHistory && messages.length === 0 && (
           <div className="mt-10 px-4 text-center">
-            <p className="font-display text-sm font-medium text-zinc-300">
+            <p className="font-display text-sm font-medium text-zinc-700 dark:text-zinc-300">
               Ask about this workspace
             </p>
             <p className="mt-1 text-xs leading-relaxed text-zinc-500">
@@ -748,8 +750,8 @@ function AiChat({ projectId, reloadTree, onClose }) {
                 <div
                   className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full ${
                     isUser
-                      ? "bg-white/10 text-zinc-300"
-                      : "bg-blue-600/20 text-blue-400"
+                      ? "bg-zinc-200 text-zinc-700 dark:bg-white/10 dark:text-zinc-300"
+                      : "bg-blue-600/15 text-blue-600 dark:bg-blue-600/20 dark:text-blue-400"
                   }`}
                 >
                   {isUser ? <User size={12} /> : <Bot size={12} />}
@@ -759,8 +761,8 @@ function AiChat({ projectId, reloadTree, onClose }) {
                     isUser
                       ? "bg-blue-600 text-white"
                       : msg.error
-                        ? "border border-red-500/25 bg-red-500/10 text-red-300"
-                        : "border border-white/[0.08] bg-white/[0.03] text-zinc-200"
+                        ? "border border-red-500/30 bg-red-500/10 text-red-700 dark:text-red-300"
+                        : "border border-zinc-200 bg-white text-zinc-800 dark:border-white/[0.08] dark:bg-white/[0.03] dark:text-zinc-200"
                   }`}
                 >
                   <p className="whitespace-pre-wrap leading-relaxed">
@@ -780,22 +782,22 @@ function AiChat({ projectId, reloadTree, onClose }) {
         )}
       </div>
 
-      <div className="border-t border-white/[0.06] p-3">
-        <div className="flex items-end gap-2 rounded-md border border-white/[0.1] bg-[#0E0E10] p-2 transition-colors focus-within:border-blue-500">
+      <div className="border-t border-zinc-200 p-3 dark:border-white/[0.06]">
+        <div className="flex items-end gap-2 rounded-md border border-zinc-200 bg-white p-2 transition-colors focus-within:border-blue-600 dark:border-white/[0.1] dark:bg-[#0E0E10] dark:focus-within:border-blue-500">
           <textarea
             value={message}
             onChange={(e) => setMessage(e.target.value)}
             onKeyDown={handleKeyDown}
             placeholder="Describe a change or ask a question..."
             rows={2}
-            className="flex-1 resize-none bg-transparent text-[13px] text-zinc-200 outline-none placeholder:text-zinc-600"
+            className="flex-1 resize-none bg-transparent text-[13px] text-zinc-900 outline-none placeholder:text-zinc-400 dark:text-zinc-200 dark:placeholder:text-zinc-600"
           />
           <button
             type="button"
             onClick={handleChat}
             disabled={loading || !message.trim()}
             aria-label="Send message"
-            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-blue-600 text-white transition-colors hover:bg-blue-500 disabled:cursor-not-allowed disabled:opacity-40"
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-blue-600 text-white transition-colors hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-40 dark:hover:bg-blue-500"
           >
             {loading ? (
               <Loader2 size={13} className="animate-spin" />
@@ -806,7 +808,7 @@ function AiChat({ projectId, reloadTree, onClose }) {
         </div>
       </div>
 
-      <DiffModal diff={diffTarget} onClose={() => setDiffTarget(null)} />
+      <DiffModal diff={diffTarget} isDark={isDark} onClose={() => setDiffTarget(null)} />
     </div>
   )
 }

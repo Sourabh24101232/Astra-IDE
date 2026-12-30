@@ -4,11 +4,37 @@ import { FitAddon } from "@xterm/addon-fit"
 import "@xterm/xterm/css/xterm.css"
 import { io } from "socket.io-client"
 import { Eraser } from "lucide-react"
+import { useTheme } from "../hooks/useTheme"
+
+const DARK_XTERM_THEME = {
+  background: "#0d0d0f",
+  foreground: "#e4e4e7",
+  cursor: "#3b82f6",
+  selectionBackground: "#1d4ed8",
+}
+
+const LIGHT_XTERM_THEME = {
+  background: "#fafafa",
+  foreground: "#18181b",
+  cursor: "#2563eb",
+  selectionBackground: "#bfdbfe",
+}
 
 function Terminal({ projectId }) {
+  const { isDark } = useTheme()
   const containerRef = useRef(null)
   const terminalRef = useRef(null)
+  const isDarkRef = useRef(isDark)
   const [connected, setConnected] = useState(false)
+
+  useEffect(() => {
+    isDarkRef.current = isDark
+    if (terminalRef.current) {
+      terminalRef.current.options.theme = isDark
+        ? DARK_XTERM_THEME
+        : LIGHT_XTERM_THEME
+    }
+  }, [isDark])
 
   useEffect(() => {
     const container = containerRef.current
@@ -18,14 +44,9 @@ function Terminal({ projectId }) {
       cursorBlink: true,
       cursorStyle: "block",
       fontSize: 13,
-      fontFamily: "Menlo, Monaco, Consolas, monospace",
+      fontFamily: "JetBrains Mono, Menlo, Monaco, Consolas, monospace",
       scrollback: 5000,
-      theme: {
-        background: "#0d0d0f",
-        foreground: "#d4d4d4",
-        cursor: "#ffffff",
-        selectionBackground: "#264f78",
-      },
+      theme: isDarkRef.current ? DARK_XTERM_THEME : LIGHT_XTERM_THEME,
     })
 
     const fitAddon = new FitAddon()
@@ -134,16 +155,16 @@ function Terminal({ projectId }) {
   }
 
   return (
-    <div className="flex h-full flex-col bg-[#0d0d0f]">
-      <div className="flex h-7 shrink-0 items-center justify-between border-b border-white/[0.05] px-3">
+    <div className="flex h-full flex-col bg-[#fafafa] transition-colors duration-200 dark:bg-[#0d0d0f]">
+      <div className="flex h-7 shrink-0 items-center justify-between border-b border-zinc-200 px-3 dark:border-white/[0.06]">
         <div className="flex items-center gap-2">
           <span
             className={`h-1.5 w-1.5 rounded-full ${
-              connected ? "bg-emerald-400" : "bg-zinc-600"
+              connected ? "bg-emerald-500" : "bg-zinc-400 dark:bg-zinc-600"
             }`}
           />
-          <span className="text-[11px] text-zinc-500">
-            {connected ? "terminal — connected" : "terminal — disconnected"}
+          <span className="font-mono text-[11px] text-zinc-500">
+            {connected ? "connected" : "disconnected"}
           </span>
         </div>
         <button
@@ -151,7 +172,7 @@ function Terminal({ projectId }) {
           onClick={clearTerminal}
           title="Clear terminal"
           aria-label="Clear terminal"
-          className="rounded p-1 text-zinc-500 transition-colors hover:bg-white/10 hover:text-white"
+          className="rounded p-1 text-zinc-500 transition-colors hover:bg-zinc-200 hover:text-zinc-900 dark:hover:bg-white/10 dark:hover:text-white"
         >
           <Eraser size={12} />
         </button>

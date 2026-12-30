@@ -40,6 +40,16 @@ export const getStarredProjects = async () => {
   }
 }
 
+export const updateProject = async (id, { name, description }) => {
+  try {
+    const { data } = await api.put(`/api/project/${id}`, { name, description })
+    return data
+  } catch (error) {
+    console.log(error)
+    return null
+  }
+}
+
 export const toggleStar = async (id) => {
   try {
     const { data } = await api.patch(`/api/project/${id}`)

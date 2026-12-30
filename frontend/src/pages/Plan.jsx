@@ -1,7 +1,8 @@
 import { useState } from "react"
 import { useNavigate } from "react-router-dom"
 import { useDispatch } from "react-redux"
-import { ArrowLeft, Check, Code2, Loader2 } from "lucide-react"
+import { ArrowLeft, Check, Loader2 } from "lucide-react"
+import BrandLogo from "../components/BrandLogo"
 import { createPayment, verifyPayment } from "../features/payment"
 import { me } from "../features/me"
 import { setUserData } from "../redux/userSlice"
@@ -154,14 +155,12 @@ function Plan() {
           <button
             type="button"
             onClick={() => navigate("/")}
-            className="flex items-center gap-2"
+            className="transition-opacity hover:opacity-85"
           >
-            <div className="flex h-6 w-6 items-center justify-center rounded-md bg-blue-600">
-              <Code2 size={14} className="text-white" strokeWidth={2} />
-            </div>
-            <span className="font-display text-sm font-semibold tracking-tight">
-              Astra IDE
-            </span>
+            <BrandLogo
+              size={24}
+              textClassName="text-sm text-zinc-950 dark:text-white"
+            />
           </button>
         </header>
 

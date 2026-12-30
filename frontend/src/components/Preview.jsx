@@ -60,10 +60,12 @@ function Preview({ tree = [] }) {
 
   return (
     <div className="flex h-full w-full flex-col bg-white">
-      <div className="flex h-10 shrink-0 items-center justify-between bg-[#111113] px-4">
+      <div className="flex h-10 shrink-0 items-center justify-between border-b border-zinc-200 bg-zinc-50 px-4 dark:border-white/[0.08] dark:bg-[#0E0E10]">
         <div className="flex items-center gap-2">
-          <div className="h-2 w-2 rounded-full bg-emerald-400" />
-          <span className="text-xs text-zinc-300">Preview</span>
+          <div className="h-2 w-2 rounded-full bg-emerald-500" />
+          <span className="text-xs font-medium text-zinc-600 dark:text-zinc-300">
+            Preview
+          </span>
         </div>
       </div>
 

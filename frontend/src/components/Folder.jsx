@@ -79,7 +79,7 @@ function Folder({ projectId, tree, reloadTree, node, openFile }) {
         <motion.div
           whileHover={{ x: 2 }}
           transition={{ duration: 0.15, ease: "easeOut" }}
-          className="group flex items-center justify-between rounded-lg px-2 py-1.5 transition-colors hover:bg-white/[0.05]"
+          className="group flex items-center justify-between rounded-lg px-2 py-1.5 transition-colors hover:bg-zinc-200/60 dark:hover:bg-white/[0.05]"
           onClick={() => openFile(node)}
           onContextMenu={(e) => {
             e.preventDefault()
@@ -88,7 +88,7 @@ function Folder({ projectId, tree, reloadTree, node, openFile }) {
         >
           <div className="flex min-w-0 flex-1 cursor-pointer items-center gap-1.5">
             <Icon size={13} className={color} />
-            <span className="truncate text-[13px] text-zinc-300 transition-colors group-hover:text-white">
+            <span className="truncate text-[13px] text-zinc-700 transition-colors group-hover:text-zinc-950 dark:text-zinc-300 dark:group-hover:text-white">
               {node?.name}
             </span>
           </div>
@@ -110,12 +110,12 @@ function Folder({ projectId, tree, reloadTree, node, openFile }) {
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.96, y: -6 }}
                 transition={{ duration: 0.14, ease: "easeOut" }}
-                className="fixed z-50 w-52 rounded-lg border border-white/[0.1] bg-[#141417] py-1 shadow-lg shadow-black/50"
+                className="fixed z-50 w-52 rounded-lg border border-zinc-200 bg-white py-1 shadow-lg shadow-black/10 dark:border-white/[0.1] dark:bg-[#141417] dark:shadow-black/50"
                 style={{ left: menu.x, top: menu.y }}
               >
                 <button
                   type="button"
-                  className="mx-1 flex w-[calc(100%-8px)] items-center gap-2 rounded-md px-3 py-2 text-[13px] text-zinc-300 transition-colors hover:bg-white/[0.06] hover:text-white"
+                  className="mx-1 flex w-[calc(100%-8px)] items-center gap-2 rounded-md px-3 py-2 text-[13px] text-zinc-700 transition-colors hover:bg-zinc-100 hover:text-zinc-950 dark:text-zinc-300 dark:hover:bg-white/[0.06] dark:hover:text-white"
                   onClick={() => {
                     setMenu(null)
                     setRenameValue(node?.name || "")
@@ -127,7 +127,7 @@ function Folder({ projectId, tree, reloadTree, node, openFile }) {
                 </button>
                 <button
                   type="button"
-                  className="mx-1 flex w-[calc(100%-8px)] items-center gap-2 rounded-md px-3 py-2 text-[13px] text-zinc-300 transition-colors hover:bg-white/[0.06] hover:text-white"
+                  className="mx-1 flex w-[calc(100%-8px)] items-center gap-2 rounded-md px-3 py-2 text-[13px] text-zinc-700 transition-colors hover:bg-zinc-100 hover:text-zinc-950 dark:text-zinc-300 dark:hover:bg-white/[0.06] dark:hover:text-white"
                   onClick={() => {
                     handleDeleteFile()
                     setMenu(null)
@@ -149,7 +149,7 @@ function Folder({ projectId, tree, reloadTree, node, openFile }) {
               autoFocus
               value={renameValue}
               placeholder={node?.name}
-              className="w-full rounded-md border border-white/[0.1] bg-white/[0.04] px-2.5 py-1.5 text-[13px] text-white placeholder-zinc-500 outline-none transition-all focus:border-sky-400/50 focus:ring-2 focus:ring-sky-400/15"
+              className="w-full rounded-md border border-zinc-300 bg-white px-2.5 py-1.5 text-[13px] text-zinc-900 placeholder-zinc-400 outline-none transition-colors focus:border-blue-600 dark:border-white/[0.1] dark:bg-white/[0.04] dark:text-white dark:placeholder-zinc-500 dark:focus:border-blue-500"
               onChange={(e) => setRenameValue(e.target.value)}
               onKeyDown={(e) => {
                 if (e.key === "Enter") {
@@ -174,7 +174,7 @@ function Folder({ projectId, tree, reloadTree, node, openFile }) {
       <motion.div
         whileHover={{ x: 2 }}
         transition={{ duration: 0.15, ease: "easeOut" }}
-        className="group flex items-center justify-between rounded-lg px-2 py-1.5 transition-colors hover:bg-white/[0.05]"
+        className="group flex items-center justify-between rounded-lg px-2 py-1.5 transition-colors hover:bg-zinc-200/60 dark:hover:bg-white/[0.05]"
         onContextMenu={(e) => {
           e.preventDefault()
           setMenu({ x: e.clientX, y: e.clientY })
@@ -198,41 +198,45 @@ function Folder({ projectId, tree, reloadTree, node, openFile }) {
             <FolderClosed size={16} className={`shrink-0 ${folderColor}`} />
           )}
 
-          <span className="truncate text-[13px] text-zinc-300 transition-colors group-hover:text-white">
+          <span className="truncate text-[13px] text-zinc-700 transition-colors group-hover:text-zinc-950 dark:text-zinc-300 dark:group-hover:text-white">
             {node?.name}
           </span>
         </div>
 
         <div className="hidden items-center gap-0.5 group-hover:flex">
-          <motion.button
+          <button
             type="button"
-            whileHover={{ scale: 1.1 }}
-            whileTap={{ scale: 0.92 }}
+            title="New file"
             aria-label="New file"
-            className="rounded-md p-1 text-zinc-500 hover:bg-white/10 hover:text-white"
+            className="group/tip relative rounded p-1 text-zinc-500 transition-colors hover:bg-zinc-200 hover:text-zinc-950 dark:text-zinc-400 dark:hover:bg-white/10 dark:hover:text-white"
             onClick={(e) => {
               e.stopPropagation()
               handleNewFile(node)
               setOpen(true)
             }}
           >
-            <FilePlus2 size={13} />
-          </motion.button>
+            <FilePlus2 size={13} strokeWidth={1.75} />
+            <span className="pointer-events-none absolute top-full right-0 z-50 mt-1.5 hidden rounded border border-zinc-200 bg-white px-1.5 py-0.5 text-[10.5px] font-medium whitespace-nowrap text-zinc-700 shadow-md group-hover/tip:block dark:border-white/[0.1] dark:bg-[#18181B] dark:text-zinc-200">
+              New file
+            </span>
+          </button>
 
-          <motion.button
+          <button
             type="button"
-            whileHover={{ scale: 1.1 }}
-            whileTap={{ scale: 0.92 }}
+            title="New folder"
             aria-label="New folder"
-            className="rounded-md p-1 text-zinc-500 hover:bg-white/10 hover:text-white"
+            className="group/tip relative rounded p-1 text-zinc-500 transition-colors hover:bg-zinc-200 hover:text-zinc-950 dark:text-zinc-400 dark:hover:bg-white/10 dark:hover:text-white"
             onClick={(e) => {
               e.stopPropagation()
               handleNewFolder(node)
               setOpen(true)
             }}
           >
-            <FolderPlus size={13} />
-          </motion.button>
+            <FolderPlus size={13} strokeWidth={1.75} />
+            <span className="pointer-events-none absolute top-full right-0 z-50 mt-1.5 hidden rounded border border-zinc-200 bg-white px-1.5 py-0.5 text-[10.5px] font-medium whitespace-nowrap text-zinc-700 shadow-md group-hover/tip:block dark:border-white/[0.1] dark:bg-[#18181B] dark:text-zinc-200">
+              New folder
+            </span>
+          </button>
         </div>
       </motion.div>
 
@@ -252,12 +256,12 @@ function Folder({ projectId, tree, reloadTree, node, openFile }) {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: -6 }}
               transition={{ duration: 0.14, ease: "easeOut" }}
-              className="fixed z-50 w-52 rounded-lg border border-white/[0.1] bg-[#141417] py-1 shadow-lg shadow-black/50"
+              className="fixed z-50 w-52 rounded-lg border border-zinc-200 bg-white py-1 shadow-lg shadow-black/10 dark:border-white/[0.1] dark:bg-[#141417] dark:shadow-black/50"
               style={{ left: menu.x, top: menu.y }}
             >
               <button
                 type="button"
-                className="mx-1 flex w-[calc(100%-8px)] items-center gap-2 rounded-md px-3 py-2 text-left text-[13px] text-zinc-300 transition-colors hover:bg-white/[0.06] hover:text-white"
+                className="mx-1 flex w-[calc(100%-8px)] items-center gap-2 rounded-md px-3 py-2 text-left text-[13px] text-zinc-700 transition-colors hover:bg-zinc-100 hover:text-zinc-950 dark:text-zinc-300 dark:hover:bg-white/[0.06] dark:hover:text-white"
                 onClick={() => {
                   setMenu(null)
                   handleNewFile(node)
@@ -270,7 +274,7 @@ function Folder({ projectId, tree, reloadTree, node, openFile }) {
 
               <button
                 type="button"
-                className="mx-1 flex w-[calc(100%-8px)] items-center gap-2 rounded-md px-3 py-2 text-left text-[13px] text-zinc-300 transition-colors hover:bg-white/[0.06] hover:text-white"
+                className="mx-1 flex w-[calc(100%-8px)] items-center gap-2 rounded-md px-3 py-2 text-left text-[13px] text-zinc-700 transition-colors hover:bg-zinc-100 hover:text-zinc-950 dark:text-zinc-300 dark:hover:bg-white/[0.06] dark:hover:text-white"
                 onClick={() => {
                   setMenu(null)
                   handleNewFolder(node)
@@ -284,7 +288,7 @@ function Folder({ projectId, tree, reloadTree, node, openFile }) {
               <div className="my-1 h-px bg-white/[0.08]" />
               <button
                 type="button"
-                className="mx-1 flex w-[calc(100%-8px)] items-center gap-2 rounded-md px-3 py-2 text-left text-[13px] text-zinc-300 transition-colors hover:bg-white/[0.06] hover:text-white"
+                className="mx-1 flex w-[calc(100%-8px)] items-center gap-2 rounded-md px-3 py-2 text-left text-[13px] text-zinc-700 transition-colors hover:bg-zinc-100 hover:text-zinc-950 dark:text-zinc-300 dark:hover:bg-white/[0.06] dark:hover:text-white"
                 onClick={() => {
                   setMenu(null)
                   setRenameValue(node?.name || "")
@@ -298,7 +302,7 @@ function Folder({ projectId, tree, reloadTree, node, openFile }) {
               {node.parentId != null && (
                 <button
                   type="button"
-                  className="mx-1 flex w-[calc(100%-8px)] items-center gap-2 rounded-md px-3 py-2 text-left text-[13px] text-zinc-300 transition-colors hover:bg-white/[0.06] hover:text-white"
+                  className="mx-1 flex w-[calc(100%-8px)] items-center gap-2 rounded-md px-3 py-2 text-left text-[13px] text-zinc-700 transition-colors hover:bg-zinc-100 hover:text-zinc-950 dark:text-zinc-300 dark:hover:bg-white/[0.06] dark:hover:text-white"
                   onClick={() => {
                     handleDeleteFile()
                     setMenu(null)
@@ -319,7 +323,7 @@ function Folder({ projectId, tree, reloadTree, node, openFile }) {
           animate={{ opacity: 1, height: "auto" }}
           exit={{ opacity: 0, height: 0 }}
           transition={{ duration: 0.16, ease: "easeOut" }}
-          className="ml-5 overflow-hidden border-l border-white/[0.05] pl-1"
+          className="ml-5 overflow-hidden border-l border-zinc-200 pl-1 dark:border-white/[0.05]"
         >
           {(node.children || []).map((child) => (
             <Folder
@@ -342,7 +346,7 @@ function Folder({ projectId, tree, reloadTree, node, openFile }) {
             autoFocus
             value={folderName}
             placeholder="Folder Name"
-            className="w-full rounded-md border border-white/[0.1] bg-white/[0.04] px-2.5 py-1.5 text-[13px] text-white placeholder-zinc-500 outline-none transition-all focus:border-sky-400/50 focus:ring-2 focus:ring-sky-400/15"
+            className="w-full rounded-md border border-zinc-300 bg-white px-2.5 py-1.5 text-[13px] text-zinc-900 placeholder-zinc-400 outline-none transition-colors focus:border-blue-600 dark:border-white/[0.1] dark:bg-white/[0.04] dark:text-white dark:placeholder-zinc-500 dark:focus:border-blue-500"
             onChange={(e) => setFolderName(e.target.value)}
             onKeyDown={(e) => {
               if (e.key === "Enter") {
@@ -367,7 +371,7 @@ function Folder({ projectId, tree, reloadTree, node, openFile }) {
             autoFocus
             value={fileName}
             placeholder="File Name"
-            className="w-full rounded-md border border-white/[0.1] bg-white/[0.04] px-2.5 py-1.5 text-[13px] text-white placeholder-zinc-500 outline-none transition-all focus:border-sky-400/50 focus:ring-2 focus:ring-sky-400/15"
+            className="w-full rounded-md border border-zinc-300 bg-white px-2.5 py-1.5 text-[13px] text-zinc-900 placeholder-zinc-400 outline-none transition-colors focus:border-blue-600 dark:border-white/[0.1] dark:bg-white/[0.04] dark:text-white dark:placeholder-zinc-500 dark:focus:border-blue-500"
             onChange={(e) => setFileName(e.target.value)}
             onKeyDown={(e) => {
               if (e.key === "Enter") {
@@ -392,7 +396,7 @@ function Folder({ projectId, tree, reloadTree, node, openFile }) {
             autoFocus
             value={renameValue}
             placeholder={node?.name}
-            className="w-full rounded-md border border-white/[0.1] bg-white/[0.04] px-2.5 py-1.5 text-[13px] text-white placeholder-zinc-500 outline-none transition-all focus:border-sky-400/50 focus:ring-2 focus:ring-sky-400/15"
+            className="w-full rounded-md border border-zinc-300 bg-white px-2.5 py-1.5 text-[13px] text-zinc-900 placeholder-zinc-400 outline-none transition-colors focus:border-blue-600 dark:border-white/[0.1] dark:bg-white/[0.04] dark:text-white dark:placeholder-zinc-500 dark:focus:border-blue-500"
             onChange={(e) => setRenameValue(e.target.value)}
             onKeyDown={(e) => {
               if (e.key === "Enter") {

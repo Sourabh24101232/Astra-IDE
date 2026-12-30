@@ -104,6 +104,41 @@ export const getStarredProjects = async (req, res) => {
   }
 }
 
+export const updateProject = async (req, res) => {
+  try {
+    const { id } = req.params
+    const userId = req.headers["x-user-id"]
+    if (!userId) {
+      return res.status(401).json({ message: "userid is required" })
+    }
+
+    const { name, description } = req.body || {}
+    const project = await Project.findOne({ _id: id, owner: userId })
+    if (!project) {
+      return res.status(404).json({ message: "project not found" })
+    }
+
+    if (name !== undefined) {
+      const trimmedName = String(name).trim()
+      if (!trimmedName) {
+        return res.status(400).json({ message: "project name cannot be empty" })
+      }
+      project.name = trimmedName
+    }
+
+    if (description !== undefined) {
+      project.description = String(description).trim()
+    }
+
+    await project.save()
+    await invalidateProjectCaches(userId)
+
+    return res.status(200).json(project)
+  } catch (error) {
+    return res.status(500).json({ message: `update project error ${error}` })
+  }
+}
+
 export const toggleStar = async (req, res) => {
   try {
     const { id } = req.params

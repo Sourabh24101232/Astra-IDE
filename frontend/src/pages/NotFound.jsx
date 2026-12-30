@@ -1,6 +1,7 @@
 import { useLocation, useNavigate } from "react-router-dom"
 import { motion } from "motion/react"
-import { ArrowLeft, Code2, Home } from "lucide-react"
+import { ArrowLeft, Home } from "lucide-react"
+import BrandLogo from "../components/BrandLogo"
 
 function CutePandaMascot() {
   return (
@@ -325,14 +326,12 @@ function NotFound({
         <button
           type="button"
           onClick={() => navigate("/")}
-          className="flex items-center gap-2 transition-opacity hover:opacity-85"
+          className="transition-opacity hover:opacity-85"
         >
-          <div className="flex h-6 w-6 items-center justify-center rounded-md bg-blue-600">
-            <Code2 size={14} className="text-white" strokeWidth={2} />
-          </div>
-          <span className="font-display text-sm font-semibold tracking-tight">
-            Astra IDE
-          </span>
+          <BrandLogo
+            size={24}
+            textClassName="text-sm text-zinc-950 dark:text-white"
+          />
         </button>
       </header>
 
