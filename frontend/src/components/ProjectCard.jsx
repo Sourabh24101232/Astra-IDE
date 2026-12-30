@@ -1,5 +1,4 @@
 import { useState } from "react"
-import { motion } from "motion/react"
 import { Star, Trash2 } from "lucide-react"
 import { deleteProject, toggleStar } from "../features/project"
 import { useDispatch } from "react-redux"
@@ -34,55 +33,61 @@ function ProjectCard({ project }) {
   }
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 8 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, scale: 0.97 }}
-      whileHover={{ y: -3 }}
-      transition={{ duration: 0.18, ease: "easeOut" }}
+    <div
+      role="button"
+      tabIndex={0}
       onClick={() => navigate(`/project/${project?._id}`)}
-      className="group relative cursor-pointer rounded-2xl border border-black/[0.06] bg-white p-5 shadow-[0_1px_2px_rgba(0,0,0,0.04)] transition-all duration-200 hover:shadow-[0_8px_24px_rgba(0,0,0,0.06)] dark:border-white/[0.07] dark:bg-white/[0.03] dark:shadow-none dark:hover:border-white/[0.14] dark:hover:bg-white/[0.045]"
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault()
+          navigate(`/project/${project?._id}`)
+        }
+      }}
+      className="group relative flex cursor-pointer flex-col rounded-lg border border-zinc-200 bg-white p-4 transition-colors hover:border-zinc-300 hover:bg-zinc-50/70 dark:border-white/[0.08] dark:bg-[#111113] dark:hover:border-white/[0.16] dark:hover:bg-[#151518]"
     >
-      <motion.button
-        type="button"
-        whileTap={{ scale: 0.9 }}
-        disabled={loadingStar}
-        onClick={handleToggleStar}
-        aria-label={project.starred ? "Unstar project" : "Star project"}
-        className={`absolute top-4 right-4 rounded-md p-1 transition-opacity hover:text-amber-400 ${
-          project.starred
-            ? "text-amber-400 opacity-100"
-            : "text-zinc-300 opacity-0 group-hover:opacity-100 dark:text-zinc-600"
-        } ${loadingStar ? "cursor-wait opacity-60" : ""}`}
-      >
-        <Star
-          size={15}
-          className={project.starred ? "fill-amber-400 text-amber-400" : ""}
-        />
-      </motion.button>
+      <div className="flex items-start justify-between gap-2">
+        <h3 className="truncate font-display text-[14px] font-semibold tracking-tight text-zinc-950 dark:text-zinc-100">
+          {project.name}
+        </h3>
+        <button
+          type="button"
+          disabled={loadingStar}
+          onClick={handleToggleStar}
+          aria-label={project.starred ? "Unstar project" : "Star project"}
+          className={`shrink-0 rounded p-1 transition-colors hover:text-amber-500 ${
+            project.starred
+              ? "text-amber-500 opacity-100"
+              : "text-zinc-400 opacity-0 group-hover:opacity-100 dark:text-zinc-500"
+          } ${loadingStar ? "cursor-wait opacity-60" : ""}`}
+        >
+          <Star
+            size={14}
+            strokeWidth={1.75}
+            className={project.starred ? "fill-amber-500 text-amber-500" : ""}
+          />
+        </button>
+      </div>
 
-      <h3 className="mb-1.5 truncate pr-6 text-[14px] font-semibold tracking-tight text-zinc-900 dark:text-white">
-        {project.name}
-      </h3>
-      <p className="line-clamp-2 min-h-[2.5em] text-[12.5px] leading-snug text-zinc-500">
-        {project.description || "No Description"}
+      <p className="mt-1.5 line-clamp-2 min-h-[2.6em] text-[13px] leading-snug text-zinc-500 dark:text-zinc-400">
+        {project.description || "No description"}
       </p>
 
       <div
-        className="mt-4 flex items-center justify-end border-t border-black/[0.05] pt-3 dark:border-white/[0.06]"
+        className="mt-4 flex items-center justify-between border-t border-zinc-100 pt-2.5 dark:border-white/[0.06]"
         onClick={(e) => e.stopPropagation()}
       >
+        <span className="font-mono text-[11px] text-zinc-400 dark:text-zinc-600">
+          {project.updatedAt
+            ? new Date(project.updatedAt).toLocaleDateString()
+            : "Workspace"}
+        </span>
+
         {confirmDelete ? (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="flex items-center gap-2"
-          >
+          <div className="flex items-center gap-1.5">
             <button
               type="button"
               onClick={() => setConfirmDelete(false)}
-              className="rounded-md px-2 py-1 text-[11px] text-zinc-400 hover:text-zinc-700 dark:text-zinc-500 dark:hover:text-zinc-300"
+              className="rounded px-2 py-0.5 text-[11px] font-medium text-zinc-500 hover:bg-zinc-100 hover:text-zinc-800 dark:hover:bg-white/[0.07] dark:hover:text-zinc-200"
             >
               Cancel
             </button>
@@ -90,27 +95,23 @@ function ProjectCard({ project }) {
               type="button"
               disabled={loadingDelete}
               onClick={handleDelete}
-              className="rounded-md bg-red-500/10 px-2 py-1 text-[11px] font-medium text-red-500 hover:bg-red-500/20 disabled:cursor-wait disabled:opacity-50 dark:text-red-400"
+              className="rounded bg-red-600 px-2 py-0.5 text-[11px] font-medium text-white hover:bg-red-500 disabled:opacity-50"
             >
-              Yes
+              Delete
             </button>
-          </motion.div>
+          </div>
         ) : (
-          <motion.button
+          <button
             type="button"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            whileTap={{ scale: 0.92 }}
             aria-label="Delete project"
             onClick={() => setConfirmDelete(true)}
-            className="flex items-center gap-1 rounded-md px-1.5 py-1 text-[11px] text-zinc-300 opacity-0 transition-opacity hover:text-red-500 group-hover:opacity-100 dark:text-zinc-600 dark:hover:text-red-400"
+            className="rounded p-1 text-zinc-400 opacity-0 transition-opacity hover:bg-red-50 hover:text-red-600 group-hover:opacity-100 dark:text-zinc-600 dark:hover:bg-red-500/10 dark:hover:text-red-400"
           >
-            <Trash2 size={13} />
-          </motion.button>
+            <Trash2 size={13} strokeWidth={1.75} />
+          </button>
         )}
       </div>
-    </motion.div>
+    </div>
   )
 }
 

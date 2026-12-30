@@ -161,7 +161,7 @@ function AuthCard({ onAuthSuccess, initialError = "" }) {
   }
 
   return (
-    <div className="w-full max-w-[440px] rounded-2xl border border-white/[0.08] bg-[#111114]/90 p-6 shadow-2xl shadow-black/50 backdrop-blur-2xl sm:p-8">
+    <div className="w-full max-w-[420px] rounded-xl border border-white/[0.1] bg-[#111113] p-6 sm:p-7">
       <AnimatePresence mode="wait">
         {mode === "forgot" ? (
           <motion.div
@@ -229,7 +229,7 @@ function AuthCard({ onAuthSuccess, initialError = "" }) {
                   <button
                     type="button"
                     onClick={() => switchMode("signup", email.trim())}
-                    className="mt-1.5 text-xs font-medium text-indigo-300 underline underline-offset-2 hover:text-indigo-200"
+                    className="mt-1.5 text-xs font-medium text-blue-400 underline underline-offset-2 hover:text-blue-300"
                   >
                     Create an account with this email
                   </button>
@@ -254,7 +254,7 @@ function AuthCard({ onAuthSuccess, initialError = "" }) {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="you@example.com"
-                      className="w-full rounded-xl border border-white/10 bg-white/[0.04] py-2.5 pr-4 pl-10 text-sm text-white placeholder-zinc-500 outline-none transition-all focus:border-indigo-400 focus:ring-2 focus:ring-indigo-500/20"
+                      className="w-full rounded-xl border border-white/10 bg-white/[0.04] py-2.5 pr-4 pl-10 text-sm text-white placeholder-zinc-500 outline-none transition-all focus:border-blue-400 focus:ring-2 focus:ring-blue-500/20"
                     />
                   </div>
                 </div>
@@ -270,7 +270,7 @@ function AuthCard({ onAuthSuccess, initialError = "" }) {
                         clearErrors()
                         setMode("forgot")
                       }}
-                      className="text-xs font-medium text-indigo-300 transition-colors hover:text-indigo-200"
+                      className="text-xs font-medium text-blue-400 transition-colors hover:text-blue-300"
                     >
                       Forgot password?
                     </button>
@@ -286,7 +286,7 @@ function AuthCard({ onAuthSuccess, initialError = "" }) {
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                       placeholder="Enter your password"
-                      className="w-full rounded-xl border border-white/10 bg-white/[0.04] py-2.5 pr-10 pl-10 text-sm text-white placeholder-zinc-500 outline-none transition-all focus:border-indigo-400 focus:ring-2 focus:ring-indigo-500/20"
+                      className="w-full rounded-xl border border-white/10 bg-white/[0.04] py-2.5 pr-10 pl-10 text-sm text-white placeholder-zinc-500 outline-none transition-all focus:border-blue-400 focus:ring-2 focus:ring-blue-500/20"
                     />
                     <button
                       type="button"
@@ -302,7 +302,7 @@ function AuthCard({ onAuthSuccess, initialError = "" }) {
                 <button
                   type="submit"
                   disabled={isBusy}
-                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-500 py-2.5 text-sm font-medium text-white transition-colors hover:bg-indigo-400 disabled:cursor-not-allowed disabled:opacity-60"
+                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-blue-500 py-2.5 text-sm font-medium text-white transition-colors hover:bg-blue-400 disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {loading && <Loader2 size={16} className="animate-spin" />}
                   Sign In
@@ -325,7 +325,7 @@ function AuthCard({ onAuthSuccess, initialError = "" }) {
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Ada Lovelace"
-                      className="w-full rounded-xl border border-white/10 bg-white/[0.04] py-2.5 pr-4 pl-10 text-sm text-white placeholder-zinc-500 outline-none transition-all focus:border-indigo-400 focus:ring-2 focus:ring-indigo-500/20"
+                      className="w-full rounded-xl border border-white/10 bg-white/[0.04] py-2.5 pr-4 pl-10 text-sm text-white placeholder-zinc-500 outline-none transition-all focus:border-blue-400 focus:ring-2 focus:ring-blue-500/20"
                     />
                   </div>
                 </div>
@@ -345,7 +345,7 @@ function AuthCard({ onAuthSuccess, initialError = "" }) {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="you@example.com"
-                      className="w-full rounded-xl border border-white/10 bg-white/[0.04] py-2.5 pr-4 pl-10 text-sm text-white placeholder-zinc-500 outline-none transition-all focus:border-indigo-400 focus:ring-2 focus:ring-indigo-500/20"
+                      className="w-full rounded-xl border border-white/10 bg-white/[0.04] py-2.5 pr-4 pl-10 text-sm text-white placeholder-zinc-500 outline-none transition-all focus:border-blue-400 focus:ring-2 focus:ring-blue-500/20"
                     />
                   </div>
                 </div>
@@ -366,7 +366,7 @@ function AuthCard({ onAuthSuccess, initialError = "" }) {
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                       placeholder="At least 6 characters"
-                      className="w-full rounded-xl border border-white/10 bg-white/[0.04] py-2.5 pr-10 pl-10 text-sm text-white placeholder-zinc-500 outline-none transition-all focus:border-indigo-400 focus:ring-2 focus:ring-indigo-500/20"
+                      className="w-full rounded-xl border border-white/10 bg-white/[0.04] py-2.5 pr-10 pl-10 text-sm text-white placeholder-zinc-500 outline-none transition-all focus:border-blue-400 focus:ring-2 focus:ring-blue-500/20"
                     />
                     <button
                       type="button"
@@ -414,7 +414,7 @@ function AuthCard({ onAuthSuccess, initialError = "" }) {
                       value={confirmPassword}
                       onChange={(e) => setConfirmPassword(e.target.value)}
                       placeholder="Re-enter password"
-                      className="w-full rounded-xl border border-white/10 bg-white/[0.04] py-2.5 pr-10 pl-10 text-sm text-white placeholder-zinc-500 outline-none transition-all focus:border-indigo-400 focus:ring-2 focus:ring-indigo-500/20"
+                      className="w-full rounded-xl border border-white/10 bg-white/[0.04] py-2.5 pr-10 pl-10 text-sm text-white placeholder-zinc-500 outline-none transition-all focus:border-blue-400 focus:ring-2 focus:ring-blue-500/20"
                     />
                     <button
                       type="button"
@@ -430,7 +430,7 @@ function AuthCard({ onAuthSuccess, initialError = "" }) {
                 <button
                   type="submit"
                   disabled={isBusy}
-                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-500 py-2.5 text-sm font-medium text-white transition-colors hover:bg-indigo-400 disabled:cursor-not-allowed disabled:opacity-60"
+                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-blue-500 py-2.5 text-sm font-medium text-white transition-colors hover:bg-blue-400 disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {loading && <Loader2 size={16} className="animate-spin" />}
                   Create Account

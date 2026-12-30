@@ -8,7 +8,6 @@ import {
   Loader2,
   Menu,
   Plus,
-  Sparkles,
   TerminalSquare,
   X,
 } from "lucide-react"
@@ -110,80 +109,43 @@ function Dashboard() {
 
   if (!userData) {
     return (
-      <div className="relative min-h-screen w-full overflow-hidden bg-[#09090b] text-white">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,_rgba(99,102,241,0.18),_transparent_45%),radial-gradient(ellipse_at_bottom_right,_rgba(14,165,233,0.14),_transparent_45%)]" />
-        <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:44px_44px]" />
-
-        <div className="relative mx-auto grid min-h-screen max-w-6xl grid-cols-1 items-center gap-10 px-6 py-10 lg:grid-cols-2 lg:gap-16">
-          <div className="hidden flex-col gap-8 lg:flex">
-            <div className="inline-flex w-fit items-center gap-2 rounded-full border border-indigo-400/20 bg-indigo-500/10 px-3.5 py-1.5 text-xs font-medium text-indigo-300">
-              <Sparkles size={13} />
-              <span>AI-Powered Cloud IDE</span>
-            </div>
-
-            <div className="space-y-4">
-              <div className="flex items-center gap-3">
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 to-sky-500 shadow-lg shadow-indigo-500/25">
-                  <Code2 size={22} className="text-white" />
-                </div>
-                <span className="text-2xl font-bold tracking-tight text-white">
-                  Astra IDE
-                </span>
+      <div className="min-h-screen w-full bg-[#0A0A0B] text-zinc-100">
+        <div className="mx-auto grid min-h-screen max-w-5xl grid-cols-1 items-center gap-12 px-6 py-12 lg:grid-cols-2 lg:gap-16">
+          <div className="hidden flex-col lg:flex">
+            <div className="flex items-center gap-2.5">
+              <div className="flex h-8 w-8 items-center justify-center rounded-md bg-blue-600">
+                <Code2 size={17} className="text-white" strokeWidth={2} />
               </div>
-
-              <h1 className="text-4xl leading-tight font-bold tracking-tight text-white">
-                Plan, code, review, and ship{" "}
-                <span className="bg-gradient-to-r from-indigo-300 via-sky-300 to-cyan-300 bg-clip-text text-transparent">
-                  from your browser.
-                </span>
-              </h1>
-              <p className="max-w-md text-sm leading-relaxed text-zinc-400">
-                A collaborative microservices cloud workspace with multi-agent
-                LangGraph workflows, Monaco editing, live preview, and an
-                integrated terminal.
-              </p>
+              <span className="font-display text-base font-semibold tracking-tight text-white">
+                Astra IDE
+              </span>
             </div>
 
-            <div className="rounded-2xl border border-white/[0.08] bg-[#111114]/80 p-4 shadow-xl backdrop-blur-xl">
-              <div className="mb-3 flex items-center gap-1.5">
-                <span className="h-2.5 w-2.5 rounded-full bg-red-500/70" />
-                <span className="h-2.5 w-2.5 rounded-full bg-amber-500/70" />
-                <span className="h-2.5 w-2.5 rounded-full bg-emerald-500/70" />
-                <span className="ml-2 font-mono text-[11px] text-zinc-500">
-                  astra-agent/workflow.py
-                </span>
-              </div>
-              <pre className="overflow-x-auto font-mono text-xs leading-relaxed text-zinc-300">
-                <code>
-                  <span className="text-indigo-400">graph</span>
-                  {" = StateGraph(AgentState)\n"}
-                  {"graph.add_node("}
-                  <span className="text-emerald-300">&quot;planner&quot;</span>
-                  {", planner_agent)\n"}
-                  {"graph.add_node("}
-                  <span className="text-emerald-300">&quot;coder&quot;</span>
-                  {", coder_agent)\n"}
-                  {"graph.add_node("}
-                  <span className="text-emerald-300">&quot;reviewer&quot;</span>
-                  {", reviewer_agent)\n"}
-                  <span className="text-zinc-500"># Ready to build Astra IDE</span>
-                </code>
-              </pre>
-            </div>
+            <h1 className="mt-8 font-display text-4xl leading-[1.12] font-semibold tracking-tight text-white">
+              Write, run, and ship code from your browser.
+            </h1>
+            <p className="mt-4 max-w-md text-[15px] leading-relaxed text-zinc-400">
+              A browser-based code editor with multi-agent editing, live app
+              preview, and an integrated project shell.
+            </p>
 
-            <div className="space-y-3.5">
+            <div className="mt-10 divide-y divide-white/[0.08] border-y border-white/[0.08]">
               {FEATURES.map((item) => {
                 const Icon = item.icon
                 return (
-                  <div key={item.title} className="flex items-start gap-3">
-                    <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/[0.08] bg-white/[0.04] text-indigo-300">
-                      <Icon size={16} />
-                    </div>
+                  <div key={item.title} className="flex items-start gap-3.5 py-4">
+                    <Icon
+                      size={17}
+                      strokeWidth={1.75}
+                      className="mt-0.5 shrink-0 text-blue-400"
+                    />
                     <div>
-                      <h3 className="text-sm font-medium text-white">
+                      <h3 className="font-display text-[13.5px] font-medium text-zinc-100">
                         {item.title}
                       </h3>
-                      <p className="text-xs text-zinc-400">{item.desc}</p>
+                      <p className="mt-0.5 text-[13px] leading-snug text-zinc-500">
+                        {item.desc}
+                      </p>
                     </div>
                   </div>
                 )
@@ -193,10 +155,10 @@ function Dashboard() {
 
           <div className="flex flex-col items-center justify-center gap-6">
             <div className="flex items-center gap-2.5 lg:hidden">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 to-sky-500">
-                <Code2 size={18} className="text-white" />
+              <div className="flex h-8 w-8 items-center justify-center rounded-md bg-blue-600">
+                <Code2 size={17} className="text-white" strokeWidth={2} />
               </div>
-              <span className="text-xl font-bold tracking-tight text-white">
+              <span className="font-display text-lg font-semibold tracking-tight text-white">
                 Astra IDE
               </span>
             </div>
@@ -212,10 +174,7 @@ function Dashboard() {
   }
 
   return (
-    <div className="relative flex h-screen w-full flex-col overflow-hidden bg-slate-50 transition-colors duration-300 dark:bg-[#07070c]">
-      <div className="pointer-events-none absolute -top-40 left-1/3 hidden h-[700px] w-[700px] rounded-full bg-white/[0.04] blur-[140px] dark:block" />
-      <div className="pointer-events-none absolute top-1/3 right-0 hidden h-[500px] w-[500px] rounded-full bg-white/[0.03] blur-[130px] dark:block" />
-
+    <div className="relative flex h-screen w-full flex-col overflow-hidden bg-zinc-50 transition-colors duration-200 dark:bg-[#0A0A0B]">
       <div className="relative flex min-h-0 flex-1 flex-col">
         <NavBar
           userData={userData}
@@ -234,11 +193,11 @@ function Dashboard() {
             <div className="fixed inset-0 z-40 md:hidden">
               <div
                 onClick={() => setMobileSidebarOpen(false)}
-                className="absolute inset-0 bg-black/40 backdrop-blur-sm"
+                className="absolute inset-0 bg-black/50"
               />
-              <div className="absolute top-0 left-0 flex h-full w-72 max-w-[80vw] flex-col bg-slate-50 shadow-2xl dark:bg-[#0a0a10]">
-                <div className="flex shrink-0 items-center justify-between border-b border-slate-200/70 px-4 py-4 dark:border-white/[0.07]">
-                  <span className="text-[13.5px] font-semibold text-slate-900 dark:text-white">
+              <div className="absolute top-0 left-0 flex h-full w-72 max-w-[80vw] flex-col border-r border-zinc-200 bg-white shadow-xl dark:border-white/[0.08] dark:bg-[#0E0E10]">
+                <div className="flex shrink-0 items-center justify-between border-b border-zinc-200 px-4 py-3.5 dark:border-white/[0.08]">
+                  <span className="font-display text-[13.5px] font-semibold text-zinc-950 dark:text-white">
                     Menu
                   </span>
                   <button
@@ -274,59 +233,48 @@ function Dashboard() {
               Menu
             </button>
 
-            <div className="mb-6 flex flex-col gap-3 sm:mb-8 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
+            <div className="mb-6 flex flex-col gap-3 border-b border-zinc-200 pb-5 sm:mb-6 sm:flex-row sm:items-end sm:justify-between sm:gap-4 dark:border-white/[0.08]">
               <div>
-                <h1 className="flex flex-wrap items-center gap-2 text-[22px] font-bold text-slate-900 sm:text-[26px] dark:text-white">
-                  Welcome Back, {userData?.name?.split(" ")[0] || "User"}
-                  <span>👋</span>
+                <h1 className="font-display text-[22px] font-semibold tracking-tight text-zinc-950 sm:text-2xl dark:text-white">
+                  {activeSession === "starred" ? "Starred projects" : "Projects"}
                 </h1>
-                <p className="mt-1 text-[13.5px] text-slate-500 dark:text-slate-400">
-                  Ready to build something amazing today?
+                <p className="mt-1 text-[13px] text-zinc-500 dark:text-zinc-400">
+                  Signed in as {userData?.name?.split(" ")[0] || "Developer"}
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setOpenModal(true)}
-                className="flex w-full shrink-0 items-center justify-center gap-1.5 rounded-lg bg-slate-900 px-4 py-2.5 text-[13.5px] font-semibold text-white shadow-sm transition-opacity duration-150 hover:opacity-90 sm:w-auto dark:bg-white dark:text-slate-900"
+                className="flex h-9 w-full shrink-0 items-center justify-center gap-1.5 rounded-md bg-blue-600 px-3.5 text-[13px] font-medium whitespace-nowrap text-white transition-colors hover:bg-blue-700 sm:w-auto dark:bg-blue-500 dark:hover:bg-blue-400"
               >
-                <Plus size={16} />
-                New Project
+                <Plus size={15} strokeWidth={2} />
+                New project
               </button>
             </div>
 
-            <div className="mb-4 flex items-center justify-between">
-              <h2 className="text-[16px] font-semibold text-slate-900 dark:text-white">
-                {activeSession === "starred"
-                  ? "Starred Projects"
-                  : "Recent Projects"}
-              </h2>
-            </div>
-
             {loadingProjects ? (
-              <div className="flex min-h-[300px] items-center justify-center">
+              <div className="flex min-h-[260px] items-center justify-center">
                 <Loader2
-                  size={28}
-                  className="animate-spin text-slate-400 dark:text-slate-500"
+                  size={22}
+                  className="animate-spin text-zinc-400 dark:text-zinc-500"
                 />
               </div>
             ) : projects?.length === 0 ? (
-              <div className="mb-8 flex flex-col items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-white/40 px-4 py-12 text-center sm:py-16 dark:border-white/[0.1] dark:bg-white/[0.01]">
-                <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-slate-900/5 dark:bg-white/10">
-                  <Folder size={24} className="text-slate-500 dark:text-white" />
-                </div>
-                <h3 className="mb-1.5 text-[16px] font-semibold text-slate-900 dark:text-white">
+              <div className="mb-8 flex flex-col items-center justify-center rounded-lg border border-dashed border-zinc-300 bg-white px-4 py-14 text-center dark:border-white/[0.12] dark:bg-[#0E0E10]">
+                <Folder size={22} strokeWidth={1.6} className="mb-3 text-zinc-400 dark:text-zinc-500" />
+                <h3 className="font-display text-[15px] font-semibold text-zinc-900 dark:text-white">
                   {activeSession === "starred"
                     ? "No starred projects"
                     : "No projects yet"}
                 </h3>
-                <p className="mb-5 max-w-xs text-[13px] text-slate-500">
+                <p className="mt-1 max-w-xs text-[13px] text-zinc-500">
                   {activeSession === "starred"
-                    ? "Star a project to see it here."
-                    : "Create your first project and start building something amazing!"}
+                    ? "Star any project to pin it here."
+                    : "Create a project to open the editor, preview, and terminal."}
                 </p>
               </div>
             ) : (
-              <div className="mb-8 grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3 xl:grid-cols-4">
+              <div className="mb-8 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                 {projects?.map((p) => (
                   <ProjectCard key={p._id} project={p} />
                 ))}

@@ -87,10 +87,7 @@ function ProjectPage() {
   }
 
   return (
-    <div className="relative flex h-screen flex-col overflow-hidden bg-[#0a0a0c]">
-      <div className="pointer-events-none absolute -top-40 left-1/3 h-96 w-96 rounded-full bg-sky-500/10 blur-[140px]" />
-      <div className="pointer-events-none absolute -top-20 right-1/4 h-80 w-80 rounded-full bg-violet-500/10 blur-[140px]" />
-
+    <div className="relative flex h-screen flex-col overflow-hidden bg-[#0A0A0B]">
       <TopBar showPreview={showPreview} setShowPreview={setShowPreview} />
 
       <div className="flex flex-1 overflow-hidden">
@@ -143,7 +140,7 @@ function ProjectPage() {
                   isPreviewFullScreen ? "Exit fullscreen" : "Fullscreen preview"
                 }
                 aria-label="Toggle fullscreen preview"
-                className="pointer-events-auto flex items-center justify-center rounded-lg border border-white/10 bg-[#111113]/95 p-1.5 text-zinc-400 shadow-lg shadow-black/40 backdrop-blur hover:text-white sm:p-2"
+                className="pointer-events-auto flex items-center justify-center rounded-md border border-white/[0.1] bg-[#141417] p-1.5 text-zinc-400 hover:text-white sm:p-2"
               >
                 {isPreviewFullScreen ? (
                   <Minimize2 size={13} />
@@ -153,46 +150,34 @@ function ProjectPage() {
               </motion.button>
             )}
 
-            <div className="pointer-events-auto flex items-center gap-0.5 rounded-lg border border-white/10 bg-[#111113]/95 p-1 shadow-lg shadow-black/40 backdrop-blur">
+            <div className="pointer-events-auto flex items-center gap-0.5 rounded-md border border-white/[0.1] bg-[#141417] p-0.5">
               <button
                 type="button"
                 onClick={() => {
                   setShowPreview(false)
                   setIsPreviewFullScreen(false)
                 }}
-                className={`relative flex items-center gap-1.5 rounded-md px-2 py-1 text-[11px] font-semibold transition-colors sm:px-3 sm:py-1.5 sm:text-xs ${
+                className={`relative flex items-center gap-1.5 rounded px-2 py-1 text-[11px] font-medium transition-colors sm:px-2.5 sm:text-xs ${
                   !showPreview
-                    ? "text-white"
-                    : "text-zinc-500 hover:text-zinc-300"
+                    ? "bg-white/[0.1] text-white"
+                    : "text-zinc-500 hover:text-zinc-200"
                 }`}
               >
-                {!showPreview && (
-                  <motion.div
-                    className="absolute inset-0 rounded-md bg-gradient-to-b from-zinc-700 to-zinc-800"
-                    transition={{ type: "spring", duration: 0.4, bounce: 0.15 }}
-                  />
-                )}
-                <Code2 size={13} className="relative" />
-                <span className="relative hidden sm:inline">Editor</span>
+                <Code2 size={13} />
+                <span className="hidden sm:inline">Editor</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => setShowPreview(true)}
-                className={`relative flex items-center gap-1.5 rounded-md px-2 py-1 text-[11px] font-semibold transition-colors sm:px-3 sm:py-1.5 sm:text-xs ${
+                className={`relative flex items-center gap-1.5 rounded px-2 py-1 text-[11px] font-medium transition-colors sm:px-2.5 sm:text-xs ${
                   showPreview
-                    ? "text-white"
-                    : "text-zinc-500 hover:text-zinc-300"
+                    ? "bg-white/[0.1] text-white"
+                    : "text-zinc-500 hover:text-zinc-200"
                 }`}
               >
-                {showPreview && (
-                  <motion.div
-                    className="absolute inset-0 rounded-md bg-gradient-to-b from-zinc-700 to-zinc-800"
-                    transition={{ type: "spring", duration: 0.4, bounce: 0.15 }}
-                  />
-                )}
-                <Eye size={13} className="relative" />
-                <span className="relative hidden sm:inline">Preview</span>
+                <Eye size={13} />
+                <span className="hidden sm:inline">Preview</span>
               </button>
             </div>
           </div>
@@ -227,7 +212,7 @@ function ProjectPage() {
                   exit={{ opacity: 0, scale: 0.9 }}
                   onClick={() => setIsPreviewFullScreen(false)}
                   aria-label="Exit fullscreen preview"
-                  className="absolute top-2 right-2 z-[110] flex items-center gap-1.5 rounded-lg border border-white/10 bg-[#111113]/95 px-2.5 py-1.5 text-[11px] font-medium text-zinc-300 shadow-lg shadow-black/40 backdrop-blur hover:text-white sm:top-3 sm:right-4 sm:px-3 sm:text-xs"
+                  className="absolute top-2 right-2 z-[110] flex items-center gap-1.5 rounded-md border border-white/[0.1] bg-[#141417] px-2.5 py-1.5 text-[11px] font-medium text-zinc-200 hover:text-white sm:top-3 sm:right-4 sm:px-3 sm:text-xs"
                 >
                   <Minimize2 size={13} />
                 </motion.button>

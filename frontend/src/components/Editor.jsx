@@ -178,10 +178,7 @@ function Editor({ activeTab, openTabs, setOpenTabs, setActiveTab }) {
                 </button>
 
                 {active && (
-                  <motion.div
-                    className="absolute inset-x-0 bottom-0 h-[2px] bg-gradient-to-r from-sky-400 to-violet-400"
-                    transition={{ duration: 0.2, ease: "easeOut" }}
-                  />
+                  <div className="absolute inset-x-0 bottom-0 h-[2px] bg-blue-500" />
                 )}
               </motion.div>
             )
@@ -207,13 +204,11 @@ function Editor({ activeTab, openTabs, setOpenTabs, setActiveTab }) {
           <span className="hidden text-[11px] text-zinc-600 sm:inline">
             {detectedLanguage}
           </span>
-          <motion.button
+          <button
             type="button"
-            whileHover={{ scale: 1.03 }}
-            whileTap={{ scale: 0.97 }}
             onClick={save}
             disabled={saving}
-            className="flex items-center gap-2 rounded-lg bg-gradient-to-b from-sky-500 to-sky-600 px-3 py-1.5 text-xs font-medium text-white shadow-[0_1px_0_rgba(255,255,255,0.2)_inset] transition-colors hover:from-sky-400 hover:to-sky-500 disabled:cursor-not-allowed disabled:opacity-40"
+            className="flex h-7 items-center gap-1.5 rounded-md bg-blue-600 px-2.5 text-[12px] font-medium whitespace-nowrap text-white transition-colors hover:bg-blue-500 disabled:cursor-not-allowed disabled:opacity-40"
           >
             <AnimatePresence initial={false} mode="wait">
               {saving ? (
@@ -251,7 +246,7 @@ function Editor({ activeTab, openTabs, setOpenTabs, setActiveTab }) {
                 </motion.span>
               )}
             </AnimatePresence>
-          </motion.button>
+          </button>
         </div>
       </div>
 

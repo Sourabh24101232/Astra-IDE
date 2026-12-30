@@ -9,25 +9,22 @@ function Explorer({ projectId, tree = [], reloadTree, openFile }) {
       animate={{ opacity: 1, x: 0, width: 288 }}
       exit={{ opacity: 0, x: -16, width: 0 }}
       transition={{ duration: 0.2, ease: "easeOut" }}
-      className="flex flex-col overflow-hidden border-r border-white/[0.06] bg-[#111113]/90 backdrop-blur-xl"
+      className="flex flex-col overflow-hidden border-r border-white/[0.08] bg-[#111113]"
     >
-      <div className="flex h-10 w-72 shrink-0 items-center justify-between border-b border-white/[0.06] px-3">
-        <span className="text-[11px] font-semibold tracking-wider text-zinc-500">
-          EXPLORER
+      <div className="flex h-10 w-72 shrink-0 items-center justify-between border-b border-white/[0.08] px-3">
+        <span className="text-[11px] font-medium tracking-wider text-zinc-500 uppercase">
+          Explorer
         </span>
 
-        <motion.button
+        <button
           type="button"
-          whileHover={{ rotate: 60 }}
-          whileTap={{ scale: 0.9 }}
-          transition={{ duration: 0.2 }}
           onClick={reloadTree}
-          className="rounded-md p-1 text-zinc-400 transition-colors hover:bg-white/[0.07] hover:text-white"
+          className="rounded-md p-1 text-zinc-400 transition-colors hover:bg-white/[0.07] hover:text-zinc-100"
           title="Refresh"
           aria-label="Refresh explorer"
         >
-          <RefreshCcw size={14} />
-        </motion.button>
+          <RefreshCcw size={13} strokeWidth={1.75} />
+        </button>
       </div>
 
       <div

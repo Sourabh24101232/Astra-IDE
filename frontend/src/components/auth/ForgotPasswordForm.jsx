@@ -171,12 +171,12 @@ function ForgotPasswordForm({
             <div key={label} className="flex flex-1 flex-col gap-1.5">
               <div
                 className={`h-1 rounded-full transition-colors duration-200 ${
-                  idx <= activeIndex ? "bg-indigo-500" : "bg-white/10"
+                  idx <= activeIndex ? "bg-blue-500" : "bg-white/10"
                 }`}
               />
               <span
                 className={`text-[11px] font-medium ${
-                  idx === activeIndex ? "text-indigo-300" : "text-zinc-500"
+                  idx === activeIndex ? "text-blue-400" : "text-zinc-500"
                 }`}
               >
                 {idx + 1} · {label}
@@ -193,7 +193,7 @@ function ForgotPasswordForm({
             <button
               type="button"
               onClick={() => onSwitchToSignup(email.trim())}
-              className="mt-1.5 text-xs font-medium text-indigo-300 underline underline-offset-2 hover:text-indigo-200"
+              className="mt-1.5 text-xs font-medium text-blue-400 underline underline-offset-2 hover:text-blue-300"
             >
               Create an account instead
             </button>
@@ -233,7 +233,7 @@ function ForgotPasswordForm({
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@example.com"
-                  className="w-full rounded-xl border border-white/10 bg-white/[0.04] py-2.5 pr-4 pl-10 text-sm text-white placeholder-zinc-500 outline-none transition-all focus:border-indigo-400 focus:ring-2 focus:ring-indigo-500/20"
+                  className="w-full rounded-xl border border-white/10 bg-white/[0.04] py-2.5 pr-4 pl-10 text-sm text-white placeholder-zinc-500 outline-none transition-all focus:border-blue-400 focus:ring-2 focus:ring-blue-500/20"
                 />
               </div>
             </div>
@@ -241,7 +241,7 @@ function ForgotPasswordForm({
             <button
               type="submit"
               disabled={loading}
-              className="flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-500 py-2.5 text-sm font-medium text-white transition-colors hover:bg-indigo-400 disabled:cursor-not-allowed disabled:opacity-60"
+              className="flex w-full items-center justify-center gap-2 rounded-xl bg-blue-500 py-2.5 text-sm font-medium text-white transition-colors hover:bg-blue-400 disabled:cursor-not-allowed disabled:opacity-60"
             >
               {loading && <Loader2 size={16} className="animate-spin" />}
               Send OTP
@@ -274,7 +274,7 @@ function ForgotPasswordForm({
             <button
               type="submit"
               disabled={loading || otp.length !== 6}
-              className="flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-500 py-2.5 text-sm font-medium text-white transition-colors hover:bg-indigo-400 disabled:cursor-not-allowed disabled:opacity-60"
+              className="flex w-full items-center justify-center gap-2 rounded-xl bg-blue-500 py-2.5 text-sm font-medium text-white transition-colors hover:bg-blue-400 disabled:cursor-not-allowed disabled:opacity-60"
             >
               {loading && <Loader2 size={16} className="animate-spin" />}
               Verify OTP
@@ -296,7 +296,7 @@ function ForgotPasswordForm({
                 type="button"
                 onClick={handleResendOtp}
                 disabled={cooldown > 0 || loading}
-                className="inline-flex items-center gap-1.5 font-medium text-indigo-300 hover:text-indigo-200 disabled:cursor-not-allowed disabled:text-zinc-500"
+                className="inline-flex items-center gap-1.5 font-medium text-blue-400 hover:text-blue-300 disabled:cursor-not-allowed disabled:text-zinc-500"
               >
                 <RotateCcw size={13} />
                 {cooldown > 0 ? `Resend in ${cooldown}s` : "Resend OTP"}
@@ -331,7 +331,7 @@ function ForgotPasswordForm({
                   value={newPassword}
                   onChange={(e) => setNewPassword(e.target.value)}
                   placeholder="At least 6 characters"
-                  className="w-full rounded-xl border border-white/10 bg-white/[0.04] py-2.5 pr-10 pl-10 text-sm text-white placeholder-zinc-500 outline-none transition-all focus:border-indigo-400 focus:ring-2 focus:ring-indigo-500/20"
+                  className="w-full rounded-xl border border-white/10 bg-white/[0.04] py-2.5 pr-10 pl-10 text-sm text-white placeholder-zinc-500 outline-none transition-all focus:border-blue-400 focus:ring-2 focus:ring-blue-500/20"
                 />
                 <button
                   type="button"
@@ -360,7 +360,7 @@ function ForgotPasswordForm({
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
                   placeholder="Re-enter password"
-                  className="w-full rounded-xl border border-white/10 bg-white/[0.04] py-2.5 pr-10 pl-10 text-sm text-white placeholder-zinc-500 outline-none transition-all focus:border-indigo-400 focus:ring-2 focus:ring-indigo-500/20"
+                  className="w-full rounded-xl border border-white/10 bg-white/[0.04] py-2.5 pr-10 pl-10 text-sm text-white placeholder-zinc-500 outline-none transition-all focus:border-blue-400 focus:ring-2 focus:ring-blue-500/20"
                 />
                 <button
                   type="button"
@@ -380,7 +380,7 @@ function ForgotPasswordForm({
             <button
               type="submit"
               disabled={loading}
-              className="flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-500 py-2.5 text-sm font-medium text-white transition-colors hover:bg-indigo-400 disabled:cursor-not-allowed disabled:opacity-60"
+              className="flex w-full items-center justify-center gap-2 rounded-xl bg-blue-500 py-2.5 text-sm font-medium text-white transition-colors hover:bg-blue-400 disabled:cursor-not-allowed disabled:opacity-60"
             >
               {loading && <Loader2 size={16} className="animate-spin" />}
               Reset Password

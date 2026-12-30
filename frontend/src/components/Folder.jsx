@@ -110,7 +110,7 @@ function Folder({ projectId, tree, reloadTree, node, openFile }) {
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.96, y: -6 }}
                 transition={{ duration: 0.14, ease: "easeOut" }}
-                className="fixed z-50 w-52 rounded-xl border border-white/[0.08] bg-[#17171a]/95 py-1.5 shadow-2xl shadow-black/50 backdrop-blur-xl"
+                className="fixed z-50 w-52 rounded-lg border border-white/[0.1] bg-[#141417] py-1 shadow-lg shadow-black/50"
                 style={{ left: menu.x, top: menu.y }}
               >
                 <button
@@ -252,7 +252,7 @@ function Folder({ projectId, tree, reloadTree, node, openFile }) {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: -6 }}
               transition={{ duration: 0.14, ease: "easeOut" }}
-              className="fixed z-50 w-52 rounded-xl border border-white/[0.08] bg-[#17171a]/95 py-1.5 shadow-2xl shadow-black/50 backdrop-blur-xl"
+              className="fixed z-50 w-52 rounded-lg border border-white/[0.1] bg-[#141417] py-1 shadow-lg shadow-black/50"
               style={{ left: menu.x, top: menu.y }}
             >
               <button

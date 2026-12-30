@@ -1,8 +1,7 @@
 import { useState } from "react"
 import { useNavigate } from "react-router-dom"
 import { useDispatch } from "react-redux"
-import { motion } from "motion/react"
-import { ArrowLeft, Check, Crown, Loader2, Sparkles, Zap } from "lucide-react"
+import { ArrowLeft, Check, Code2, Loader2 } from "lucide-react"
 import { createPayment, verifyPayment } from "../features/payment"
 import { me } from "../features/me"
 import { setUserData } from "../redux/userSlice"
@@ -11,58 +10,49 @@ const plans = [
   {
     key: "free",
     name: "Free",
-    description: "For trying out the Astra IDE.",
+    description: "Try the editor, preview, and AI chat on small projects.",
     price: "₹0",
     period: "/month",
-    credits: "100 AI credits",
-    icon: Zap,
+    credits: "100 credits / mo",
     features: [
-      "100 AI credits",
-      "AI code generation",
-      "Project editor",
-      "HTML / CSS / JS preview",
-      "React preview",
+      "100 AI credits per month",
+      "Code editor and live preview",
+      "HTML / CSS / JS and React templates",
       "Basic project management",
     ],
-    button: "Current Plan",
+    button: "Current plan",
     current: true,
   },
   {
     key: "pro",
     name: "Pro",
-    description: "For developers who build regularly.",
+    description: "More monthly credits for daily coding and iteration.",
     price: "₹299",
     period: "/month",
-    credits: "500 AI credits",
-    icon: Sparkles,
-    popular: true,
+    credits: "500 credits / mo",
+    recommended: true,
     features: [
-      "500 AI credits",
+      "500 AI credits per month",
       "Everything in Free",
-      "Priority AI generation",
-      "Larger projects",
+      "Larger multi-file generations",
       "Unlimited projects",
-      "Advanced AI coding",
-      "Priority support",
+      "Priority queue",
     ],
     button: "Upgrade to Pro",
   },
   {
     key: "team",
     name: "Team",
-    description: "For teams building products together.",
+    description: "Higher credit limits for teams building together.",
     price: "₹799",
     period: "/month",
-    credits: "2,000 AI credits",
-    icon: Crown,
+    credits: "2,000 credits / mo",
     features: [
-      "2,000 AI credits",
+      "2,000 AI credits per month",
       "Everything in Pro",
-      "Team collaboration",
-      "Shared projects",
-      "Higher AI limits",
+      "Higher AI usage limits",
       "Priority processing",
-      "Team support",
+      "Dedicated support",
     ],
     button: "Upgrade to Team",
   },
@@ -128,11 +118,11 @@ function Plan() {
           }
           setStatus({
             type: "success",
-            text: `${plan.name} plan activated! Your AI credits have been updated.`,
+            text: `${plan.name} plan activated. Your AI credits are updated.`,
           })
         },
         theme: {
-          color: "#4f46e5",
+          color: "#2563eb",
         },
       }
 
@@ -149,41 +139,44 @@ function Plan() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 px-5 py-8 text-slate-900 dark:bg-[#07070c] dark:text-white">
-      <div className="pointer-events-none fixed top-0 left-1/2 h-[500px] w-[700px] -translate-x-1/2 rounded-full bg-indigo-500/[0.08] blur-[140px]" />
-
-      <div className="relative mx-auto max-w-6xl">
-        <div className="mb-12 flex items-center justify-between">
+    <div className="min-h-screen bg-zinc-50 px-5 py-6 text-zinc-950 transition-colors duration-200 dark:bg-[#0A0A0B] dark:text-zinc-100">
+      <div className="mx-auto max-w-5xl">
+        <header className="mb-12 flex items-center justify-between border-b border-zinc-200 pb-4 dark:border-white/[0.08]">
           <button
             type="button"
             onClick={() => navigate(-1)}
-            className="flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-600 transition hover:bg-slate-50 dark:border-white/[0.08] dark:bg-white/[0.03] dark:text-slate-300 dark:hover:bg-white/[0.06]"
+            className="flex h-8 items-center gap-1.5 rounded-md border border-zinc-200 bg-white px-3 text-[13px] font-medium text-zinc-700 transition-colors hover:bg-zinc-50 dark:border-white/[0.1] dark:bg-white/[0.03] dark:text-zinc-300 dark:hover:bg-white/[0.07]"
           >
-            <ArrowLeft size={16} />
+            <ArrowLeft size={14} />
             Back
           </button>
-          <div className="text-sm font-semibold">Astra IDE</div>
-        </div>
 
-        <div className="mx-auto mb-12 max-w-2xl text-center">
-          <div className="mx-auto mb-4 flex w-fit items-center gap-2 rounded-full border border-indigo-500/20 bg-indigo-500/10 px-3 py-1.5 text-xs font-medium text-indigo-600 dark:text-indigo-300">
-            <Sparkles size={13} />
-            Simple pricing for developers
-          </div>
+          <button
+            type="button"
+            onClick={() => navigate("/")}
+            className="flex items-center gap-2"
+          >
+            <div className="flex h-6 w-6 items-center justify-center rounded-md bg-blue-600">
+              <Code2 size={14} className="text-white" strokeWidth={2} />
+            </div>
+            <span className="font-display text-sm font-semibold tracking-tight">
+              Astra IDE
+            </span>
+          </button>
+        </header>
 
-          <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">
-            Build more.
-            <span className="text-indigo-500"> Ship faster.</span>
+        <div className="mb-10 max-w-xl">
+          <h1 className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">
+            Plans and credits
           </h1>
-
-          <p className="mt-4 text-sm leading-6 text-slate-500 dark:text-slate-400">
-            Choose a plan that gives you the AI credits you need to build and
-            iterate faster.
+          <p className="mt-2 text-sm leading-6 text-zinc-500 dark:text-zinc-400">
+            Every AI agent request uses 10 credits. Pick a monthly allowance
+            that matches how often you build.
           </p>
 
           {status && (
             <div
-              className={`mx-auto mt-5 max-w-md rounded-lg border px-4 py-2.5 text-xs font-medium ${
+              className={`mt-5 rounded-md border px-4 py-2.5 text-[13px] font-medium ${
                 status.type === "success"
                   ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300"
                   : "border-red-500/30 bg-red-500/10 text-red-700 dark:text-red-300"
@@ -194,53 +187,41 @@ function Plan() {
           )}
         </div>
 
-        <div className="grid gap-5 md:grid-cols-3">
-          {plans.map((plan, index) => {
-            const Icon = plan.icon
+        <div className="grid gap-4 md:grid-cols-3">
+          {plans.map((plan) => {
             const isBusy = busyPlan === plan.key
             return (
-              <motion.div
+              <div
                 key={plan.key}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: index * 0.08 }}
-                whileHover={{ y: -4 }}
-                className={`relative flex flex-col rounded-2xl border p-6 transition ${
-                  plan.popular
-                    ? "border-indigo-500/40 bg-white shadow-xl shadow-indigo-500/10 dark:bg-white/[0.05]"
-                    : "border-slate-200 bg-white/70 dark:border-white/[0.08] dark:bg-white/[0.025]"
+                className={`flex flex-col rounded-lg border p-6 transition-colors ${
+                  plan.recommended
+                    ? "border-blue-600 bg-white dark:border-blue-500 dark:bg-[#111113]"
+                    : "border-zinc-200 bg-white dark:border-white/[0.08] dark:bg-[#0E0E10]"
                 }`}
               >
-                {plan.popular && (
-                  <div className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-indigo-600 px-3 py-1 text-[10px] font-bold tracking-wider text-white uppercase">
-                    Most Popular
-                  </div>
-                )}
-
-                <div className="mb-5 flex h-10 w-10 items-center justify-center rounded-xl bg-slate-900/5 text-slate-700 dark:bg-white/10 dark:text-white">
-                  <Icon size={16} />
+                <div className="flex items-center justify-between gap-2">
+                  <h2 className="font-display text-base font-semibold">
+                    {plan.name}
+                  </h2>
+                  {plan.recommended && (
+                    <span className="rounded bg-blue-600/10 px-2 py-0.5 text-[11px] font-medium text-blue-700 dark:bg-blue-500/15 dark:text-blue-300">
+                      Recommended
+                    </span>
+                  )}
                 </div>
 
-                <h2 className="text-lg font-bold">{plan.name}</h2>
-                <p className="mt-1 min-h-[40px] text-xs leading-5 text-slate-500 dark:text-slate-400">
+                <p className="mt-1.5 min-h-[40px] text-[13px] leading-snug text-zinc-500 dark:text-zinc-400">
                   {plan.description}
                 </p>
 
-                <div className="mt-5 flex items-end gap-1">
-                  <span className="text-3xl font-bold tracking-tight">
+                <div className="mt-5 flex items-baseline gap-1">
+                  <span className="font-display text-3xl font-semibold tracking-tight tabular-nums">
                     {plan.price}
                   </span>
-                  <span className="mb-1 text-xs text-slate-400">
-                    {plan.period}
-                  </span>
+                  <span className="text-xs text-zinc-500">{plan.period}</span>
                 </div>
 
-                <div className="mt-4 flex items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2.5 text-xs font-semibold text-slate-700 dark:border-white/[0.07] dark:bg-white/[0.04] dark:text-slate-200">
-                  <Zap
-                    size={14}
-                    className="text-indigo-500"
-                    fill="currentColor"
-                  />
+                <div className="mt-2 font-mono text-xs font-medium text-zinc-600 dark:text-zinc-400">
                   {plan.credits}
                 </div>
 
@@ -248,45 +229,41 @@ function Plan() {
                   type="button"
                   disabled={plan.current || Boolean(busyPlan)}
                   onClick={() => handlePayment(plan)}
-                  className={`mt-5 flex w-full items-center justify-center gap-2 rounded-lg py-2.5 text-xs font-semibold transition ${
+                  className={`mt-5 flex h-9 w-full items-center justify-center gap-2 rounded-md text-[13px] font-medium whitespace-nowrap transition-colors ${
                     plan.current
-                      ? "cursor-default bg-slate-100 text-slate-400 dark:bg-white/[0.06] dark:text-slate-500"
-                      : plan.popular
-                        ? "bg-indigo-600 text-white shadow-lg shadow-indigo-500/20 hover:bg-indigo-500 disabled:opacity-60"
-                        : "bg-slate-900 text-white hover:opacity-90 disabled:opacity-60 dark:bg-white dark:text-slate-900"
+                      ? "cursor-default border border-zinc-200 bg-zinc-100 text-zinc-500 dark:border-white/[0.08] dark:bg-white/[0.04] dark:text-zinc-500"
+                      : plan.recommended
+                        ? "bg-blue-600 text-white hover:bg-blue-700 disabled:opacity-60 dark:bg-blue-500 dark:hover:bg-blue-400"
+                        : "bg-zinc-900 text-white hover:bg-zinc-800 disabled:opacity-60 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-white"
                   }`}
                 >
                   {isBusy && <Loader2 size={13} className="animate-spin" />}
                   {plan.button}
                 </button>
 
-                <div className="mt-6 border-t border-slate-200 pt-5 dark:border-white/[0.07]">
-                  <p className="mb-3 text-[11px] font-semibold tracking-wider text-slate-400 uppercase">
-                    Includes
-                  </p>
-                  <ul className="space-y-3">
-                    {plan.features.map((feature) => (
-                      <li
-                        key={feature}
-                        className="flex items-start gap-2.5 text-xs text-slate-600 dark:text-slate-300"
-                      >
-                        <Check
-                          size={14}
-                          className="mt-0.5 shrink-0 text-emerald-500"
-                        />
-                        <span>{feature}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </motion.div>
+                <ul className="mt-6 space-y-2.5 border-t border-zinc-200 pt-5 dark:border-white/[0.08]">
+                  {plan.features.map((feature) => (
+                    <li
+                      key={feature}
+                      className="flex items-start gap-2 text-[13px] text-zinc-600 dark:text-zinc-300"
+                    >
+                      <Check
+                        size={14}
+                        strokeWidth={2}
+                        className="mt-0.5 shrink-0 text-blue-600 dark:text-blue-400"
+                      />
+                      <span>{feature}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             )
           })}
         </div>
 
-        <div className="mt-10 text-center text-[11px] text-slate-400 dark:text-slate-600">
-          Credits reset every month. Unused credits do not roll over.
-        </div>
+        <p className="mt-8 text-xs text-zinc-500">
+          Credits reset monthly. Unused credits do not roll over.
+        </p>
       </div>
     </div>
   )

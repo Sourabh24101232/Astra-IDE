@@ -5,14 +5,11 @@ import { ArrowLeft, Code2, Home } from "lucide-react"
 function CutePandaMascot() {
   return (
     <div className="relative mx-auto flex h-56 w-64 items-center justify-center sm:h-60 sm:w-72">
-      {/* Soft ambient halo behind panda */}
-      <div className="pointer-events-none absolute inset-4 rounded-full bg-indigo-500/15 blur-2xl dark:bg-indigo-500/20" />
-
       {/* Ground shadow pulsing softly with the float */}
       <motion.div
-        animate={{ scaleX: [1, 0.92, 1], opacity: [0.22, 0.14, 0.22] }}
+        animate={{ scaleX: [1, 0.92, 1], opacity: [0.18, 0.1, 0.18] }}
         transition={{ duration: 3.6, repeat: Infinity, ease: "easeInOut" }}
-        className="pointer-events-none absolute bottom-3 h-4 w-36 rounded-full bg-slate-900 blur-md dark:bg-black"
+        className="pointer-events-none absolute bottom-3 h-3.5 w-36 rounded-full bg-zinc-900 blur-sm dark:bg-black"
       />
 
       <motion.svg
@@ -173,16 +170,16 @@ function CutePandaMascot() {
         {/* Sleek developer headphone band resting gently across head */}
         <path
           d="M66 96 C66 42, 194 42, 194 96"
-          stroke="#4f46e5"
+          stroke="#2563eb"
           strokeWidth="6.5"
           strokeLinecap="round"
         />
         <path
           d="M70 94 C70 46, 190 46, 190 94"
-          stroke="#38bdf8"
-          strokeWidth="1.6"
+          stroke="#60a5fa"
+          strokeWidth="1.4"
           strokeLinecap="round"
-          strokeOpacity="0.65"
+          strokeOpacity="0.55"
         />
 
         {/* Chubby head */}
@@ -313,79 +310,75 @@ function NotFound({
   }
 
   return (
-    <div className="relative flex min-h-screen w-full flex-col overflow-hidden bg-slate-50 px-5 py-6 text-slate-900 transition-colors duration-300 dark:bg-[#07070c] dark:text-white">
-      {/* Ambient radial glow + subtle grid matching Dashboard/Plan */}
-      <div className="pointer-events-none fixed inset-0 bg-[radial-gradient(ellipse_at_top,_rgba(99,102,241,0.12),_transparent_52%),radial-gradient(ellipse_at_bottom_right,_rgba(14,165,233,0.08),_transparent_45%)] dark:bg-[radial-gradient(ellipse_at_top,_rgba(99,102,241,0.16),_transparent_52%),radial-gradient(ellipse_at_bottom_right,_rgba(14,165,233,0.11),_transparent_45%)]" />
-      <div className="pointer-events-none fixed inset-0 bg-[linear-gradient(to_right,rgba(15,23,42,0.03)_1px,transparent_1px),linear-gradient(to_bottom,rgba(15,23,42,0.03)_1px,transparent_1px)] bg-[size:44px_44px] dark:bg-[linear-gradient(to_right,rgba(255,255,255,0.025)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.025)_1px,transparent_1px)]" />
-
+    <div className="flex min-h-screen w-full flex-col bg-zinc-50 px-5 py-6 text-zinc-950 transition-colors duration-200 dark:bg-[#0A0A0B] dark:text-zinc-100">
       {/* Minimal top bar matching Plan.jsx */}
-      <header className="relative mx-auto flex w-full max-w-6xl items-center justify-between">
+      <header className="mx-auto flex w-full max-w-5xl items-center justify-between border-b border-zinc-200 pb-4 dark:border-white/[0.08]">
         <button
           type="button"
           onClick={handleGoBack}
-          className="flex items-center gap-2 rounded-lg border border-slate-200 bg-white/80 px-3 py-2 text-sm font-medium text-slate-600 backdrop-blur transition hover:bg-white dark:border-white/[0.08] dark:bg-white/[0.03] dark:text-slate-300 dark:hover:bg-white/[0.06]"
+          className="flex h-8 items-center gap-1.5 rounded-md border border-zinc-200 bg-white px-3 text-[13px] font-medium text-zinc-700 transition-colors hover:bg-zinc-50 dark:border-white/[0.1] dark:bg-white/[0.03] dark:text-zinc-300 dark:hover:bg-white/[0.07]"
         >
-          <ArrowLeft size={15} />
+          <ArrowLeft size={14} />
           Back
         </button>
 
         <button
           type="button"
           onClick={() => navigate("/")}
-          className="flex items-center gap-2 rounded-lg px-2 py-1 transition hover:opacity-90"
+          className="flex items-center gap-2 transition-opacity hover:opacity-85"
         >
-          <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-indigo-500 to-sky-500 shadow-sm shadow-indigo-500/25">
-            <Code2 size={15} className="text-white" />
+          <div className="flex h-6 w-6 items-center justify-center rounded-md bg-blue-600">
+            <Code2 size={14} className="text-white" strokeWidth={2} />
           </div>
-          <span className="text-sm font-semibold tracking-tight">Astra IDE</span>
+          <span className="font-display text-sm font-semibold tracking-tight">
+            Astra IDE
+          </span>
         </button>
       </header>
 
       {/* Centered 404 focal stack */}
-      <main className="relative mx-auto flex w-full max-w-md flex-1 flex-col items-center justify-center py-8 text-center">
+      <main className="mx-auto flex w-full max-w-md flex-1 flex-col items-center justify-center py-8 text-center">
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.3, ease: "easeOut" }}
+          transition={{ duration: 0.25, ease: "easeOut" }}
           className="flex w-full flex-col items-center"
         >
           <CutePandaMascot />
 
-          <h1 className="mt-2 text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl dark:text-white">
+          <h1 className="mt-2 font-display text-4xl font-semibold tracking-tight text-zinc-950 sm:text-5xl dark:text-white">
             {title}
           </h1>
 
-          <p className="mt-3 max-w-sm text-sm leading-6 text-slate-500 dark:text-slate-400">
+          <p className="mt-3 max-w-sm text-sm leading-6 text-zinc-500 dark:text-zinc-400">
             {description}
           </p>
 
-          <div className="mt-4 max-w-full truncate rounded-full border border-slate-200/80 bg-white/75 px-3.5 py-1 font-mono text-xs text-slate-500 backdrop-blur dark:border-white/[0.08] dark:bg-white/[0.04] dark:text-slate-400">
+          <div className="mt-4 max-w-full truncate rounded-md border border-zinc-200 bg-white px-3 py-1 font-mono text-xs text-zinc-500 dark:border-white/[0.08] dark:bg-[#111113] dark:text-zinc-400">
             {location.pathname}
           </div>
 
           <div className="mt-7 flex w-full flex-col items-center justify-center gap-2.5 sm:w-auto sm:flex-row">
-            <motion.button
+            <button
               type="button"
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.97 }}
               onClick={() => navigate("/")}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-slate-900 px-7 py-2.5 text-sm font-semibold text-white shadow-lg shadow-slate-900/15 transition-opacity hover:opacity-90 sm:w-auto dark:bg-white dark:text-slate-900 dark:shadow-black/30"
+              className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-full bg-blue-600 px-6 text-[13px] font-medium whitespace-nowrap text-white transition-colors hover:bg-blue-700 sm:w-auto dark:bg-blue-500 dark:hover:bg-blue-400"
             >
               <Home size={15} />
               Go to homepage
-            </motion.button>
+            </button>
 
             <button
               type="button"
               onClick={handleGoBack}
-              className="inline-flex w-full items-center justify-center gap-1.5 rounded-full border border-slate-200 bg-white/80 px-5 py-2.5 text-sm font-medium text-slate-700 backdrop-blur transition hover:bg-white sm:w-auto dark:border-white/[0.1] dark:bg-white/[0.04] dark:text-slate-300 dark:hover:bg-white/[0.08]"
+              className="inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-full border border-zinc-200 bg-white px-5 text-[13px] font-medium whitespace-nowrap text-zinc-700 transition-colors hover:bg-zinc-50 sm:w-auto dark:border-white/[0.1] dark:bg-transparent dark:text-zinc-300 dark:hover:bg-white/[0.06]"
             >
               <ArrowLeft size={14} />
               Go back
             </button>
           </div>
 
-          <span className="mt-8 text-[11px] font-semibold tracking-[0.22em] text-slate-400 uppercase dark:text-slate-600">
+          <span className="mt-8 font-mono text-[11px] font-medium tracking-[0.2em] text-zinc-400 uppercase dark:text-zinc-600">
             {codeLabel}
           </span>
         </motion.div>

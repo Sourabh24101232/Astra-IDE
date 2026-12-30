@@ -1,52 +1,52 @@
 import { useSelector } from "react-redux"
-import { motion } from "motion/react"
-import { Code2, Eye } from "lucide-react"
+import { useNavigate } from "react-router-dom"
+import { Code2, Eye, Folder } from "lucide-react"
 
 function TopBar({ showPreview, setShowPreview }) {
   const { currentProject } = useSelector((state) => state.project)
+  const navigate = useNavigate()
 
   return (
-    <div className="relative flex h-12 items-center justify-between border-b border-white/[0.06] bg-[#111113]/90 px-4 backdrop-blur-xl">
-      <div className="flex items-center gap-3">
-        <div className="text-lg font-bold tracking-tight text-white">
+    <header className="flex h-11 shrink-0 items-center justify-between border-b border-white/[0.08] bg-[#0E0E10] px-3.5">
+      <div className="flex min-w-0 items-center gap-2.5">
+        <button
+          type="button"
+          onClick={() => navigate("/")}
+          className="flex shrink-0 items-center gap-2 font-display text-[14px] font-semibold tracking-tight text-white transition-opacity hover:opacity-80"
+        >
           Astra IDE
-        </div>
+        </button>
 
-        <div className="h-4 w-px bg-white/10" />
+        <span className="h-3.5 w-px shrink-0 bg-white/[0.12]" />
 
-        <div className="flex items-center gap-2">
-          <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-[13px]">
-            📁
-          </div>
-          <div className="max-w-[220px] truncate text-sm font-medium text-zinc-300">
+        <div className="flex min-w-0 items-center gap-1.5">
+          <Folder size={13} strokeWidth={1.75} className="shrink-0 text-zinc-500" />
+          <span className="max-w-[200px] truncate text-[13px] font-medium text-zinc-300">
             {currentProject?.name || "project"}
-          </div>
+          </span>
         </div>
       </div>
 
-      <div className="flex items-center gap-1.5">
-        <motion.button
+      <div className="flex shrink-0 items-center gap-1">
+        <button
           type="button"
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.95 }}
           onClick={() => setShowPreview?.((v) => !v)}
-          title={showPreview ? "Show Editor" : "Show Preview"}
-          className={`relative flex items-center justify-center rounded-lg p-2 transition-colors ${
-            showPreview ? "text-sky-400" : "text-zinc-400 hover:text-zinc-200"
+          title={showPreview ? "Show editor" : "Show preview"}
+          aria-label={showPreview ? "Show editor" : "Show preview"}
+          className={`flex h-7 w-7 items-center justify-center rounded-md transition-colors ${
+            showPreview
+              ? "bg-blue-500/15 text-blue-400"
+              : "text-zinc-400 hover:bg-white/[0.06] hover:text-zinc-100"
           }`}
         >
-          <motion.div
-            className="absolute inset-0 rounded-lg bg-white/[0.06]"
-            transition={{ type: "spring", duration: 0.35, bounce: 0.15 }}
-          />
           {showPreview ? (
-            <Eye size={16} className="relative" />
+            <Eye size={15} strokeWidth={1.75} />
           ) : (
-            <Code2 size={16} className="relative" />
+            <Code2 size={15} strokeWidth={1.75} />
           )}
-        </motion.button>
+        </button>
       </div>
-    </div>
+    </header>
   )
 }
 

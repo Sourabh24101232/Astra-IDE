@@ -38,32 +38,30 @@ function NavBar({ userData, onLogout }) {
   }
 
   return (
-    <div className="flex h-16 w-full items-center gap-6 border-b border-slate-200/70 bg-white/70 px-6 font-sans backdrop-blur-xl transition-colors duration-300 dark:border-white/[0.07] dark:bg-white/[0.03]">
+    <header className="flex h-14 w-full shrink-0 items-center justify-between border-b border-zinc-200 bg-white px-4 transition-colors duration-200 sm:px-6 dark:border-white/[0.08] dark:bg-[#0A0A0B]">
       <div className="flex shrink-0 items-center gap-2.5">
-        <span className="text-[17px] font-bold tracking-tight text-slate-900 dark:text-white">
+        <span className="font-display text-[15px] font-semibold tracking-tight text-zinc-950 dark:text-white">
           Astra IDE
         </span>
       </div>
 
-      <div className="flex-1" />
-
-      <div className="flex shrink-0 items-center gap-2">
+      <div className="flex shrink-0 items-center gap-1.5">
         <button
           type="button"
           onClick={toggleTheme}
           aria-label="Toggle theme"
-          className="flex h-9 w-9 items-center justify-center rounded-lg text-slate-500 transition-colors duration-150 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-white/[0.06] dark:hover:text-white"
+          className="flex h-8 w-8 items-center justify-center rounded-md text-zinc-500 transition-colors hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-white/[0.06] dark:hover:text-white"
         >
-          {isDark ? <FiMoon size={18} /> : <IoSunnyOutline size={18} />}
+          {isDark ? <FiMoon size={16} /> : <IoSunnyOutline size={16} />}
         </button>
 
         <div className="relative ml-1">
           <button
             type="button"
             onClick={() => setMenuOpen((p) => !p)}
-            className="flex h-10 items-center gap-2 rounded-lg pr-2 pl-1.5 transition-colors duration-150 hover:bg-slate-100 dark:hover:bg-white/[0.06]"
+            className="flex h-8 items-center gap-2 rounded-md pr-2 pl-1 transition-colors hover:bg-zinc-100 dark:hover:bg-white/[0.06]"
           >
-            <div className="flex h-8 w-8 items-center justify-center overflow-hidden rounded-full bg-gradient-to-br from-slate-600 to-slate-700 ring-1 ring-black/5 dark:from-slate-200 dark:to-white dark:ring-white/20">
+            <div className="flex h-6 w-6 items-center justify-center overflow-hidden rounded-full bg-zinc-900 dark:bg-zinc-100">
               {userData?.avatar ? (
                 <img
                   src={userData.avatar}
@@ -71,35 +69,35 @@ function NavBar({ userData, onLogout }) {
                   className="h-full w-full object-cover"
                 />
               ) : (
-                <span className="text-[12px] font-semibold text-white dark:text-slate-900">
+                <span className="text-[11px] font-semibold text-white dark:text-zinc-950">
                   {initials}
                 </span>
               )}
             </div>
-            <span className="hidden text-[13.5px] font-medium text-slate-700 sm:inline dark:text-slate-200">
+            <span className="hidden text-[13px] font-medium whitespace-nowrap text-zinc-700 sm:inline dark:text-zinc-200">
               {name}
             </span>
             <ChevronDown
               size={14}
-              className={`text-slate-400 transition-transform duration-150 dark:text-slate-500 ${
+              className={`text-zinc-400 transition-transform duration-150 ${
                 menuOpen ? "rotate-180" : ""
               }`}
             />
           </button>
 
           {menuOpen && (
-            <div className="absolute right-0 z-50 mt-2 w-52 rounded-xl border border-slate-200 bg-white/95 py-1.5 shadow-xl backdrop-blur-xl dark:border-white/[0.08] dark:bg-[#12121c]/95">
-              <div className="flex items-center gap-2.5 border-b border-slate-100 px-3.5 py-2.5 dark:border-white/[0.06]">
-                <div className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full bg-gradient-to-br from-slate-600 to-slate-700 ring-1 ring-black/5 dark:from-slate-200 dark:to-white dark:ring-white/20">
-                  <span className="text-[12px] font-semibold text-white dark:text-slate-900">
+            <div className="absolute right-0 z-50 mt-2 w-56 rounded-lg border border-zinc-200 bg-white py-1 shadow-lg shadow-black/8 dark:border-white/[0.1] dark:bg-[#141417] dark:shadow-black/50">
+              <div className="flex items-center gap-2.5 border-b border-zinc-100 px-3 py-2.5 dark:border-white/[0.07]">
+                <div className="flex h-7 w-7 shrink-0 items-center justify-center overflow-hidden rounded-full bg-zinc-900 dark:bg-zinc-100">
+                  <span className="text-[11px] font-semibold text-white dark:text-zinc-950">
                     {initials}
                   </span>
                 </div>
                 <div className="min-w-0">
-                  <p className="truncate text-[13px] font-medium text-slate-800 dark:text-slate-200">
+                  <p className="truncate text-[13px] font-medium text-zinc-900 dark:text-zinc-100">
                     {name}
                   </p>
-                  <p className="truncate text-[11px] text-slate-400 dark:text-slate-500">
+                  <p className="truncate text-[11px] text-zinc-500">
                     {userData?.email}
                   </p>
                 </div>
@@ -107,16 +105,16 @@ function NavBar({ userData, onLogout }) {
               <button
                 type="button"
                 onClick={handleLogout}
-                className="flex w-full items-center gap-2.5 px-3.5 py-2 text-[13px] text-red-500 transition-colors duration-150 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-500/10"
+                className="flex w-full items-center gap-2 px-3 py-2 text-[13px] text-red-600 transition-colors hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-500/10"
               >
-                <LogOut size={15} />
-                Logout
+                <LogOut size={14} />
+                Sign out
               </button>
             </div>
           )}
         </div>
       </div>
-    </div>
+    </header>
   )
 }
 
